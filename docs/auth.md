@@ -111,39 +111,24 @@ http header
     "api-token": "[string-random]"
 
 
+Status code: 200
 **Contoh Respon:**
 ```json
 {
     "data": {
         "name": "John Doe",
         "email": "budi@gmail.com",
-        "created_at": "2025-12-14T14:43:36.721133Z",
+        "created_at": "2026-06-09 21:32:51",
     }
 } 
 ```
-Status code: 201 Created
 
-<!-- PR -->
-<!-- ```json
-{
-    "data": {
-        "name": "John Doe",
-        "email": "budi@gmail.com",
-        "created_at": "10:11, 01-01-2025",
-        "updated_at": "10:11, 01-01-2025",
-    }
-} 
-```
-<!-- Status code: 201 Created -->
-
-
+Status code: 401 Unauthorized
 ```json
 {
     "Message": "Token tidak valid."
 } 
 ```
-Status code: 401 Unauthorized
-
 
 
 ### `DELETE /api/logout`
