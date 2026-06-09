@@ -12,8 +12,8 @@ use Illuminate\Http\JsonResponse;
 
 class CategoryControllerApi extends Controller
 {
-    protected $userService;
-    protected $categoryService;
+    protected UserService $userService;
+    protected CategoryService $categoryService;
 
     public function __construct(UserService $userService, CategoryService $categoryService)
     {
@@ -29,13 +29,7 @@ class CategoryControllerApi extends Controller
         $category = $this->categoryService->create($user->user_id, $request->name, $request->type);
 
         return response()->json([
-            'data' => [
-                'code' => $category->code,
-                'name' => $category->name,
-                'type' => $category->type,
-                'created_at' => $category->created_at,
-                'updated_at' => $category->updated_at
-            ]
+            'data' => new CategoryResource($category)
         ], 201);
     }
 

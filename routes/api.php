@@ -8,7 +8,6 @@ use App\Http\Controllers\Api\ReportControllerApi;
 use App\Http\Controllers\Api\TransactionControllerApi;
 use App\Http\Controllers\Api\UploadFileControllerApi;
 use App\Http\Middleware\HasTokenMiddleware;
-use App\Http\Middleware\HasTokenValidMiddleware;
 use App\Http\Middleware\MissingTokenMiddelware;
 use Illuminate\Support\Facades\Route;
 
@@ -19,18 +18,24 @@ Route::get('/user', [AuthControllerApi::class, 'findByToken'])->middleware([HasT
 Route::delete('/logout', [AuthControllerApi::class, 'logout'])->middleware(HasTokenMiddleware::class);
 
 // CategoryController
-Route::post('/category', [CategoryControllerApi::class, 'create'])->middleware(HasTokenMiddleware::class);
 Route::get('/category/get-by-type/{type}', [CategoryControllerApi::class, 'getByType'])->middleware(HasTokenMiddleware::class);
 // Route::get('/category/{code}', [CategoryControllerApi::class, 'getCategory'])->middleware(HasTokenMiddleware::class);
 Route::get('/category/get-all', [CategoryControllerApi::class, 'getAll'])->middleware(HasTokenMiddleware::class);
 Route::delete('/category/{code}', [CategoryControllerApi::class, 'delete'])->middleware(HasTokenMiddleware::class);
+
+Route::controller(CategoryControllerApi::class)
+    ->prefix('category')
+    ->middleware(HasTokenMiddleware::class)
+    ->group(function () {
+        Route::post('/', 'create');
+    });
 
 // TransactionControler
 Route::controller(TransactionControllerApi::class)
     ->prefix('transaction')
     ->middleware(HasTokenMiddleware::class)
     ->group(function () {
-        Route::get("/get-by-period/{periodId}", 'getByPeriod');
+        Route::get('/get-by-period/{periodId}', 'getByPeriod');
         Route::post('/create-from-text', 'createFromText');
     });
 

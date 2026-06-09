@@ -6,7 +6,7 @@ Membuat kategori baru.
 
 **Contoh Request:**
 http header
-    "api-token": "[string-random]"
+    "api-token": "<<<string-random>>>"
 ```json
 {
     "name": "Makanan",
@@ -28,20 +28,6 @@ Status code: 201 created
 }
 ```
 
-Status code: 201 created
-<!-- PR -->
-<!-- ```json
-{
-    "data": {
-        "code": "[string-random]",
-        "name": "Makanan",
-        "type": "spending",
-        "created_at": "10:11, 01-01-2025",
-        "updated_at": "10:11, 01-01-2025",
-    }
-}
-``` -->
-
 Status code: 401 Unauthorized
 ```json
 {
@@ -49,6 +35,16 @@ Status code: 401 Unauthorized
 } 
 ```
 
+
+Status code: 422
+```json
+{
+    "errors": {
+        "name": [<<<pesan-error>>>],
+        "type": [<<<pesan-error>>>]
+    }
+} 
+```
 
 
 ### `GET /api/category/get-all`
@@ -82,7 +78,7 @@ Status code: 200 Ok
             }
         ]
     },
-    "category_count": 
+    "category_count": 2
 }
 ```
 
