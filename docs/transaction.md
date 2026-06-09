@@ -37,13 +37,15 @@ Status code: 201 created
             "created_at": "10:11, 01-01-2025",
             "updated_at": "10:11, 01-01-2025",
         },
-        "code": "[string-random]",
-        "date": "1 Desember 2025",
-        "income": 10000,
-        "spending": 0,
-        "description": "dikasih",
-        "created_at": "10:11, 01-01-2025",
-        "updated_at": "10:11, 01-01-2025",
+        "transaction": {
+            "code": "[string-random]",
+            "date": "1 Desember 2025",
+            "income": 10000,
+            "spending": 0,
+            "description": "dikasih",
+            "created_at": "10:11, 01-01-2025",
+            "updated_at": "10:11, 01-01-2025",
+        }
     }
 }
 ```
@@ -66,7 +68,7 @@ Status code: 422 Unprocesssable Content
 } 
 ```
 
-### `POST /api/transaction/add-by-text`
+### `POST /api/transaction/create-from-text`
 Membuat 1 atau banyak transaksi baru dari text.
 
 **Contoh Request:**
@@ -74,7 +76,7 @@ http header
     "api-token": "[string-random]"
 ```json
 {
-    "data": "
+    "text": "
     dd/mm/yyyy | Spending | makanan | makan siang | 15000,
     dd/mm/yyyy | Spending | makanan | makan malam | 20000,
     "
@@ -89,18 +91,26 @@ Status code: 201 created
 }
 ```
 
-Status code: 422 Unprocesssable Content
-- jika kode transaksi yang dikirim tidak ada di database
+Status code: 400 Bad Request
 ```json
 {
-    "Message": "Transaksi gagal disimpan."
+    "Message": "Transaksi gagal disimpan, format text salah."
 } 
 ```
+
 
 Status code: 401 Unauthorized
 ```json
 {
     "Message": "Token tidak valid."
+} 
+```
+
+Status code: 422 Unprocesssable Content
+- jika kode transaksi yang dikirim tidak ada di database
+```json
+{
+    "Message": "Transaksi gagal disimpan, text kosong."
 } 
 ```
 
@@ -134,13 +144,15 @@ Status code: 201 created
             "created_at": "10:11, 01-01-2025",
             "updated_at": "10:11, 01-01-2025",
         },
-        "code": "[string-random]",
-        "date": "1 Desember 2025",
-        "income": 10000,
-        "spending": 0,
-        "description": "dikasih",
-        "created_at": "10:11, 01-01-2025",
-        "updated_at": "10:11, 01-01-2025",
+        "transaction": {
+            "code": "[string-random]",
+            "date": "1 Desember 2025",
+            "income": 10000,
+            "spending": 0,
+            "description": "dikasih",
+            "created_at": "10:11, 01-01-2025",
+            "updated_at": "10:11, 01-01-2025",
+        }
     }
 }
 ```
@@ -191,13 +203,15 @@ Status code: 200 Ok
                 "created_at": "10:11, 01-01-2025",
                 "updated_at": "10:11, 01-01-2025",
             },
-            "code": "[string-random]",
-            "date": "1 Desember 2025",
-            "income": 10000,
-            "spending": 0,
-            "description": "dikasih",
-            "created_at": "10:11, 01-01-2025",
-            "updated_at": "10:11, 01-01-2025",
+            "transaction": {
+                "code": "[string-random]",
+                "date": "1 Desember 2025",
+                "income": 10000,
+                "spending": 0,
+                "description": "dikasih",
+                "created_at": "10:11, 01-01-2025",
+                "updated_at": "10:11, 01-01-2025",
+            }
             }
         ],
         [
@@ -217,17 +231,28 @@ Status code: 200 Ok
                 "created_at": "10:11, 01-01-2025",
                 "updated_at": "10:11, 01-01-2025",
             },
-            "code": "[string-random]",
-            "date": "1 Desember 2025",
-            "income": 10000,
-            "spending": 0,
-            "description": "dikasih",
-            "created_at": "10:11, 01-01-2025",
-            "updated_at": "10:11, 01-01-2025",
+            "transaction": {
+                "code": "[string-random]",
+                "date": "1 Desember 2025",
+                "income": 10000,
+                "spending": 0,
+                "description": "dikasih",
+                "created_at": "10:11, 01-01-2025",
+                "updated_at": "10:11, 01-01-2025",
+            }
             }
         ]
-    }
+    },
+    "transaction_count": 2
 }
+```
+
+Status code: 400
+- Jika user mengirim bukan tanggal / format tanggal tidak valid.
+```json
+{
+    "Message": "Permintaan tidak valid."
+} 
 ```
 
 Status code: 401 Unauthorized
@@ -236,6 +261,7 @@ Status code: 401 Unauthorized
     "Message": "Token tidak valid."
 } 
 ```
+
 
 
 ### `GET /api/transaction/all/{page}`

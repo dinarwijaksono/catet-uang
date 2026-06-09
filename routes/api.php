@@ -34,16 +34,16 @@ Route::controller(TransactionControllerApi::class)
     ->middleware(HasTokenMiddleware::class)
     ->group(function () {
         Route::get('/get-by-period/{periodId}', 'getByPeriod');
+        Route::post('/', 'create');
         Route::post('/create-from-text', 'createFromText');
+        Route::get('/{code}', 'getByCode');
+        Route::get('/get-by-date/{date}', 'getByDate');
     });
 
-Route::post('/transaction', [TransactionControllerApi::class, 'create'])->middleware(HasTokenMiddleware::class);
-Route::get('/transaction/get-by-date/{date}', [TransactionControllerApi::class, 'getByDate'])->middleware(HasTokenMiddleware::class);
 Route::get('/transaction/get-summary-income-spending', [TransactionControllerApi::class, 'getSummaryIncomeSpending'])->middleware(HasTokenMiddleware::class);
 Route::get('/transaction/get-summary-income-spending/{page}', [TransactionControllerApi::class, 'getSummaryIncomeSpending'])->middleware(HasTokenMiddleware::class);
 Route::get('/transaction/get-period', [TransactionControllerApi::class, 'getPeriods'])->middleware(HasTokenMiddleware::class);
 Route::get('/transaction/all/{page}', [TransactionControllerApi::class, 'getAllPaging'])->middleware(HasTokenMiddleware::class);
-Route::get('/transaction/{code}', [TransactionControllerApi::class, 'getByCode'])->middleware(HasTokenMiddleware::class);
 Route::put('/transaction/{code}', [TransactionControllerApi::class, 'updateTransaction'])->middleware(HasTokenMiddleware::class);
 Route::delete('/transaction/{code}', [TransactionControllerApi::class, 'delete'])->middleware(HasTokenMiddleware::class);
 

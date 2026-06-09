@@ -18,9 +18,9 @@ use Illuminate\Support\Facades\Validator;
 
 class TransactionControllerApi extends Controller
 {
-    public $userService;
-    public $categoryService;
-    public $transactionService;
+    public UserService $userService;
+    public CategoryService $categoryService;
+    public TransactionService $transactionService;
 
     public function __construct(
         UserService $userService,
@@ -97,17 +97,17 @@ class TransactionControllerApi extends Controller
 
     public function createFromText(Request $request)
     {
-        try {
-            $token = $request->header('api-token');
-            $user = $this->userService->findByToken($token);
+        $token = $request->header('api-token');
+        $user = $this->userService->findByToken($token);
 
+        try {
             $validate = Validator::make($request->all(), [
                 'text' => 'required'
             ]);
 
             if ($validate->fails()) {
                 return response()->json([
-                    'message' => "Transaksi gagal disimpan."
+                    'message' => "Transaksi gagal disimpan, text kosong."
                 ], 422);
             }
 
@@ -127,7 +127,7 @@ class TransactionControllerApi extends Controller
             ]);
 
             return response()->json([
-                'message' => "Transaksi gagal disimpan."
+                'message' => "Transaksi gagal disimpan, format text salah."
             ], 400);
         }
     }
@@ -152,10 +152,10 @@ class TransactionControllerApi extends Controller
 
     public function getByDate(Request $request): ?JsonResponse
     {
-        try {
-            $token = $request->header('api-token');
-            $user = $this->userService->findByToken($token);
+        $token = $request->header('api-token');
+        $user = $this->userService->findByToken($token);
 
+        try {
             $date = Carbon::createFromFormat('Y-m-d', $request->date)->setTime(0, 0, 0, 0);
 
             $transaction = $this->transactionService->getByDate($user->user_id, $date);
@@ -167,6 +167,7 @@ class TransactionControllerApi extends Controller
         } catch (\Throwable $th) {
 
             Log::error('get by date error', [
+                'user_id' => $user->user_id,
                 'date' => $request->date,
                 'message' => $th->getMessage()
             ]);
