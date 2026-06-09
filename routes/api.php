@@ -17,17 +17,15 @@ Route::post('/login', [AuthControllerApi::class, 'login'])->middleware(MissingTo
 Route::get('/user', [AuthControllerApi::class, 'findByToken'])->middleware([HasTokenMiddleware::class]);
 Route::delete('/logout', [AuthControllerApi::class, 'logout'])->middleware(HasTokenMiddleware::class);
 
-// CategoryController
-Route::get('/category/get-by-type/{type}', [CategoryControllerApi::class, 'getByType'])->middleware(HasTokenMiddleware::class);
-// Route::get('/category/{code}', [CategoryControllerApi::class, 'getCategory'])->middleware(HasTokenMiddleware::class);
-Route::get('/category/get-all', [CategoryControllerApi::class, 'getAll'])->middleware(HasTokenMiddleware::class);
-Route::delete('/category/{code}', [CategoryControllerApi::class, 'delete'])->middleware(HasTokenMiddleware::class);
-
 Route::controller(CategoryControllerApi::class)
     ->prefix('category')
     ->middleware(HasTokenMiddleware::class)
     ->group(function () {
         Route::post('/', 'create');
+        Route::get('/get-all', 'getAll');
+        Route::get('/get-by-type/{type}', 'getByType');
+        Route::get('/{code}', 'getCategory');
+        Route::delete('/{code}', 'delete');
     });
 
 // TransactionControler

@@ -122,7 +122,7 @@ Status code: 200 Ok
             }
         ]
     },
-    "category_count": 
+    "category_count": 2
 }
 ```
 
@@ -153,17 +153,17 @@ Status code: 400 Bad Request
 } 
 ```
 
+Status code: 401 Unauthorized
+```json
+{
+    "Message": "Token tidak valid."
+} 
+```
+
 Status code: 422 Bad Request
 - jika code kategori yang dikirim tidak ada di database
 ```json
 {
     "Message": "Kategori tidak ditemukan."
-} 
-```
-
-Status code: 401 Unauthorized
-```json
-{
-    "Message": "Token tidak valid."
 } 
 ```
