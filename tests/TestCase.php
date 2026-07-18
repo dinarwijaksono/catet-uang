@@ -11,7 +11,8 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
-        config(['database.default' => 'sqlite-test']);
+        $con = env('DB_CONNECTION') == 'mysql' ? 'mysql-test' : 'sqlite-test';
+        config(['database.default' => $con]);
 
         DB::delete('delete from users');
         DB::delete('delete from sessions');

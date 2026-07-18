@@ -9,9 +9,10 @@ Artisan::command('inspire', function () {
 
 Artisan::command('migrate:fresh-test', function () {
 
-    config(['database.default' => 'sqlite-test']);
+    $con = env('DB_CONNECTION') == 'mysql' ? 'mysql-test' : 'sqlite-test';
+    config(['database.default' => $con]);
 
     Artisan::call('migrate:fresh');
 
-    $this->comment("Success");
+    $this->comment("Success ....");
 })->purpose('Runing migrate:fresh for database test');
