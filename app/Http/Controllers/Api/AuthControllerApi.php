@@ -18,59 +18,27 @@ use Illuminate\Support\Facades\Validator;
 
 class AuthControllerApi extends Controller
 {
-    protected $userService;
-    protected $apiTokenService;
+    protected UserService $userService;
+    protected ApiTokenService $apiTokenService;
 
-    public function __construct(UserService $userService, ApiTokenService $apiTokenService)
-    {
+    public function __construct(
+        UserService $userService,
+        ApiTokenService $apiTokenService
+    ) {
         $this->userService = $userService;
         $this->apiTokenService = $apiTokenService;
     }
 
-    public function register(Request $request)
+    public function register(RegisterRequest $request)
     {
-        try {
-            $validator = Validator::make($request->all(), (new RegisterRequest())->rules());
+        $user = $this->userService->register($request->name, $request->email, $request->password);
 
-            if ($validator->fails()) {
-                return response()->json([
-                    'errors' => $validator->errors()
-                ], 422);
-            }
-
-            $validateEmail = Validator::make($request->all(), [
-                'email' => 'unique:users,email'
-            ]);
-            if ($validateEmail->fails()) {
-                return response()->json([
-                    'errors' => [
-                        'email' => ['Email tidak tersedia.']
-                    ]
-                ], 422);
-            }
-
-            DB::beginTransaction();
-            $user = $this->userService->register($request->name, $request->email, $request->password);
-            $token = $this->apiTokenService->create($user->id);
-
-            Log::info('register success', [
-                'user_id' => $user->id,
-                'token' => $token->token
-            ]);
-
-            DB::commit();
-
-            return response()->json([
-                'data' => new UserResource($user),
-                'token' => new TokenResource($token)
-            ], 201);
-        } catch (\Throwable $th) {
-            DB::rollBack();
-
-            Log::error('register failed', [
-                'message' => $th->getMessage()
-            ]);
-        }
+        return response()->json([
+            'success' => true,
+            'data' => [
+                "user" => new UserResource($user)
+            ]
+        ], 201);
     }
 
     public function login(LoginRequest $request): ?JsonResponse
