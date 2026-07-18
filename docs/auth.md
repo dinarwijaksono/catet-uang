@@ -118,9 +118,12 @@ Status code: 200
 ```json
 {
     "data": {
-        "name": "John Doe",
-        "email": "budi@gmail.com",
-        "created_at": "2026-06-09 21:32:51",
+        "user": {
+            "name": "John Doe",
+            "email": "budi@gmail.com",
+            "created_at": "2026-06-09 21:32:51",
+            "updated_at": "2026-06-09 21:32:51",
+        }
     }
 } 
 ```
@@ -128,6 +131,7 @@ Status code: 200
 Status code: 401 Unauthorized
 ```json
 {
+    "success": false,
     "Message": "Token tidak valid."
 } 
 ```

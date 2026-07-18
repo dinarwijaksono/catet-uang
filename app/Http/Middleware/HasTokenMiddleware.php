@@ -25,6 +25,7 @@ class HasTokenMiddleware
             ]);
 
             return response()->json([
+                'success' => false,
                 'message' => 'Token tidak valid.'
             ], 401);
         }
@@ -39,6 +40,7 @@ class HasTokenMiddleware
             ]);
 
             return response()->json([
+                'success' => false,
                 'message' => 'Token tidak valid.'
             ], 401);
         }
@@ -49,6 +51,7 @@ class HasTokenMiddleware
             ]);
 
             return response()->json([
+                'success' => false,
                 'message' => 'Token sudah expired.'
             ], 419);
         }

@@ -141,6 +141,8 @@ class AuthControllerApiTest extends TestCase
         $response = $this->get('/api/user');
 
         $response->assertStatus(401);
+        $response->assertJsonStructure(['success', 'message']);
+        $response->assertJsonPath('success', false);
         $response->assertJsonPath('message', 'Token tidak valid.');
     }
 
@@ -149,6 +151,8 @@ class AuthControllerApiTest extends TestCase
         $response = $this->withHeader('api-token', 'token-invalid')->get('/api/user');
 
         $response->assertStatus(401);
+        $response->assertJsonStructure(['success', 'message']);
+        $response->assertJsonPath('success', false);
         $response->assertJsonPath('message', 'Token tidak valid.');
     }
 
@@ -164,6 +168,8 @@ class AuthControllerApiTest extends TestCase
         $response = $this->withHeader('api-token', $token->token)->get('/api/user');
 
         $response->assertStatus(419);
+        $response->assertJsonStructure(['success', 'message']);
+        $response->assertJsonPath('success', false);
         $response->assertJsonPath('message', 'Token sudah expired.');
     }
 
@@ -175,7 +181,13 @@ class AuthControllerApiTest extends TestCase
         $response = $this->withHeader('api-token', $token->token)->get('/api/user');
 
         $response->assertStatus(200);
-        $response->assertJsonStructure(['data' => ['name', 'email', 'created_at']]);
+        $response->assertJsonStructure([
+            'success',
+            'data' => [
+                'user' => ['name', 'email', 'created_at', 'updated_at']
+            ]
+        ]);
+        $response->assertJsonPath('success', true);
     }
 
     public function test_logout_success()

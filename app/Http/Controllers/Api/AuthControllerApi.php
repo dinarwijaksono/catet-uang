@@ -7,6 +7,7 @@ use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
 use App\Http\Resources\TokenResource;
 use App\Http\Resources\UserResource;
+use App\Models\User;
 use App\Service\ApiTokenService;
 use App\Service\UserService;
 use Illuminate\Http\JsonResponse;
@@ -89,12 +90,12 @@ class AuthControllerApi extends Controller
     {
         $token = $request->header('api-token');
         $user = $this->userService->findByToken($token);
+        $user = User::find($user->user_id);
 
         return response()->json([
+            'success' => true,
             'data' => [
-                'name' => $user->name,
-                'email' => $user->email,
-                'created_at' => $user->created_at
+                'user' => new UserResource($user)
             ]
         ], 200);
     }
