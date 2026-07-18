@@ -82,6 +82,26 @@ class CategoryControllerApiTest extends TestCase
         $response->assertJsonPath('success', true);
     }
 
+    public function test_get_by_type_success()
+    {
+        $this->seed(CreateCategorySeeder::class);
+        $this->seed(CreateCategorySeeder::class);
+
+        $response = $this->withHeader('api-token', $this->token->token)
+            ->get('/api/category/get-by-type/spending');
+
+        $response->assertStatus(200);
+        $response->assertJsonStructure([
+            'success',
+            'data' => [
+                'category' => [['code', 'name', 'type', 'created_at', 'updated_at']],
+                'category_count'
+            ]
+        ]);
+        $response->assertJsonPath('success', true);
+    }
+
+
     public function test_get_all_but_category_null()
     {
         $response = $this->withHeader('api-token', $this->token->token)
