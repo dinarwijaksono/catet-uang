@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Log;
 
 class ApiTokenService
 {
-    protected $apiTokenRepository;
+    protected ApiTokenRepository $apiTokenRepository;
 
     public function __construct(ApiTokenRepository $apiTokenRepository)
     {
@@ -39,5 +39,16 @@ class ApiTokenService
 
             return null;
         }
+    }
+
+    public function getByToken(string $token): ?ApiToken
+    {
+        $userToken = ApiToken::where('token', $token)->first();
+
+        Log::info('get token success', [
+            'token' => $token
+        ]);
+
+        return $userToken;
     }
 }
