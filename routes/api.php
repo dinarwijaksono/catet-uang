@@ -21,9 +21,9 @@ Route::controller(CategoryControllerApi::class)
     ->middleware(HasTokenMiddleware::class)
     ->group(function () {
         Route::post('/', 'create');
-        Route::get('/get-all', 'getAll');
+        Route::get('/get-by-code/{code}', 'getCategory');
         Route::get('/get-by-type/{type}', 'getByType');
-        Route::get('/{code}', 'getCategory');
+        Route::get('/get-all', 'getAll');
         Route::delete('/{code}', 'delete');
     });
 

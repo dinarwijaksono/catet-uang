@@ -31,15 +31,6 @@ Status code: 201 created
 }
 ```
 
-Status code: 401 Unauthorized
-```json
-{
-    "success": false,
-    "Message": "Token tidak valid."
-} 
-```
-
-
 Status code: 422
 ```json
 {
@@ -50,6 +41,85 @@ Status code: 422
     }
 } 
 ```
+
+
+
+
+
+### `GET /api/category/get-by-code/{code}`
+Mengambil semua kategori berdasarkan code.
+
+**Contoh Request:**
+http header
+    "api-token": "[string-random]"
+
+**Contoh Respon:** 
+Status code: 200 Ok
+```json
+{
+    "success": true,
+    "data": {
+        "category": {
+            "code": "[string-random]",
+            "name": "Makanan",
+            "type": "spending",
+            "created_at": "10:11, 1 Januari 2026",
+            "updated_at": "10:11, 1 Januari 2026",
+        }
+    }    
+}
+```
+
+Status code: 400 Ok
+```json
+{
+    "success": false,
+    "message": "Kategori tidak ditemukan."
+}
+```
+
+
+
+
+
+### `GET /api/category/get-by-type/{type}`
+Mengambil semua kategori berdasarkan type (income/spending).
+
+**Contoh Request:**
+http header
+    "api-token": "[string-random]"
+
+**Contoh Respon:** 
+Status code: 200 Ok
+```json
+{
+    "success": true,
+    "data": {
+        "category": {
+            [
+                {
+                    "code": "[string-random]",
+                    "name": "Makanan",
+                    "type": "spending",
+                    "created_at": "10:11, 1 Januari 2026",
+                    "updated_at": "10:11, 1 Januari 2026",
+                },
+                {
+                    "code": "[string-random]",
+                    "name": "Makanan",
+                    "type": "spending",
+                    "created_at": "10:11, 1 Januari 2026",
+                    "updated_at": "10:11, 1 Januari 2026",
+                }
+            ]
+        },
+        "category_count": 2
+    }
+}
+```
+
+
+
 
 
 
@@ -65,80 +135,31 @@ http header
 Status code: 200 Ok
 ```json
 {
+    "success": true,
     "data": {
-        [
-            {
-                "code": "[string-random]",
-                "name": "Makanan",
-                "type": "spending",
-                "created_at": "10:11, 1 Januari 2026",
-                "updated_at": "10:11, 1 Januari 2026",
-            }
-        ],
-        [
-            {
-                "code": "[string-random]",
-                "name": "Makanan",
-                "type": "spending",
-                "created_at": "10:11, 1 Januari 2026",
-                "updated_at": "10:11, 1 Januari 2026",
-            }
-        ]
-    },
-    "category_count": 2
+        "category": {
+            [
+                {
+                    "code": "[string-random]",
+                    "name": "Makanan",
+                    "type": "spending",
+                    "created_at": "10:11, 1 Januari 2026",
+                    "updated_at": "10:11, 1 Januari 2026",
+                },
+                {
+                    "code": "[string-random]",
+                    "name": "Makanan",
+                    "type": "spending",
+                    "created_at": "10:11, 1 Januari 2026",
+                    "updated_at": "10:11, 1 Januari 2026",
+                }
+            ]
+        },
+        "category_count": 2
+    }
 }
 ```
 
-Status code: 401 Unauthorized
-```json
-{
-    "Message": "Token tidak valid."
-} 
-```
-
-
-
-### `GET /api/category/get-by-type/{type}`
-Mengambil semua kategori berdasarkan type (income/spending).
-
-**Contoh Request:**
-http header
-    "api-token": "[string-random]"
-
-**Contoh Respon:** 
-Status code: 200 Ok
-```json
-{
-    "data": {
-        [
-            {
-                "code": "[string-random]",
-                "name": "Makanan",
-                "type": "spending",
-                "created_at": "10:11, 1 Januari 2026",
-                "updated_at": "10:11, 1 Januari 2026",
-            }
-        ],
-        [
-            {
-                "code": "[string-random]",
-                "name": "Makanan",
-                "type": "spending",
-                "created_at": "10:11, 1 Januari 2026",
-                "updated_at": "10:11, 1 Januari 2026",
-            }
-        ]
-    },
-    "category_count": 2
-}
-```
-
-Status code: 401 Unauthorized
-```json
-{
-    "Message": "Token tidak valid."
-} 
-```
 
 
 

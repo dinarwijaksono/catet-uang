@@ -60,9 +60,10 @@ class CategoryControllerApiTest extends TestCase
     public function test_get_category_but_return_null()
     {
         $response = $this->withHeader('api-token', $this->token->token)
-            ->get('/api/category/aaaa');
+            ->get('/api/category/get-by-code/aaaa');
 
         $response->assertStatus(400);
+        $response->assertJsonPath('success', false);
         $response->assertJsonPath('message', 'Kategori tidak ditemukan.');
     }
 
@@ -72,10 +73,13 @@ class CategoryControllerApiTest extends TestCase
         $category = Category::first();
 
         $response = $this->withHeader('api-token', $this->token->token)
-            ->get("/api/category/$category->code");
+            ->get("/api/category/get-by-code/$category->code");
 
         $response->assertStatus(200);
-        $response->assertJsonStructure(['data' => ['id', 'name', 'type', 'created_at', 'updated_at']]);
+        $response->assertJsonStructure(['data' => [
+            'category' => ['code', 'name', 'type', 'created_at', 'updated_at']
+        ]]);
+        $response->assertJsonPath('success', true);
     }
 
     public function test_get_all_but_category_null()

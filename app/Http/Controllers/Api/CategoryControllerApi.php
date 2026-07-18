@@ -43,16 +43,20 @@ class CategoryControllerApi extends Controller
         $token = $request->header('api-token');
         $user = $this->userService->findByToken($token);
 
-        $category = $this->categoryService->findByCode($user->user_id, $request->code);
+        $category = $this->categoryService->findByCode($user->id, $request->code);
 
         if (!$category) {
             return response()->json([
+                'success' => false,
                 'message' => 'Kategori tidak ditemukan.'
             ], 400);
         }
 
         return response()->json([
-            'data' => new CategoryResource($category)
+            "success" => true,
+            'data' => [
+                'category' => new CategoryResource($category)
+            ]
         ], 200);
     }
 
