@@ -18,12 +18,15 @@ http header
 Status code: 201 created
 ```json
 {
+    "success": true,
     "data": {
-        "code": "[string-random]",
-        "name": "Makanan",
-        "type": "spending",
-        "created_at": "2025-12-14T14:43:36.721133Z",
-        "updated_at": "2025-12-14T14:43:36.721133Z",
+        "category": {
+            "code": "[string-random]",
+            "name": "Makanan",
+            "type": "spending",
+            "created_at": "16:29, 10 November 2026",
+            "updated_at": "16:29, 10 November 2026"
+        }
     }
 }
 ```
@@ -31,6 +34,7 @@ Status code: 201 created
 Status code: 401 Unauthorized
 ```json
 {
+    "success": false,
     "Message": "Token tidak valid."
 } 
 ```
@@ -39,12 +43,15 @@ Status code: 401 Unauthorized
 Status code: 422
 ```json
 {
+    "success": false,
     "errors": {
         "name": [<<<pesan-error>>>],
         "type": [<<<pesan-error>>>]
     }
 } 
 ```
+
+
 
 
 ### `GET /api/category/get-all`

@@ -15,8 +15,10 @@ class CategoryControllerApi extends Controller
     protected UserService $userService;
     protected CategoryService $categoryService;
 
-    public function __construct(UserService $userService, CategoryService $categoryService)
-    {
+    public function __construct(
+        UserService $userService,
+        CategoryService $categoryService
+    ) {
         $this->userService = $userService;
         $this->categoryService = $categoryService;
     }
@@ -26,10 +28,13 @@ class CategoryControllerApi extends Controller
         $token = $request->header('api-token');
         $user = $this->userService->findByToken($token);
 
-        $category = $this->categoryService->create($user->user_id, $request->name, $request->type);
+        $category = $this->categoryService->create($user->id, $request->name, $request->type);
 
         return response()->json([
-            'data' => new CategoryResource($category)
+            'success' => true,
+            'data' => [
+                'category' => new CategoryResource($category)
+            ]
         ], 201);
     }
 

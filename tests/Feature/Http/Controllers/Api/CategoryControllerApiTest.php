@@ -13,8 +13,8 @@ use Tests\TestCase;
 
 class CategoryControllerApiTest extends TestCase
 {
-    protected $user;
-    protected $token;
+    protected User $user;
+    protected ApiToken $token;
 
     public function setUp(): void
     {
@@ -23,6 +23,19 @@ class CategoryControllerApiTest extends TestCase
         $this->seed(CreateUserWithTokenSeeder::class);
         $this->user = User::first();
         $this->token = ApiToken::first();
+    }
+
+    public function test_create_category_but_validate_error()
+    {
+        $response = $this->withHeader('api-token', $this->token->token)
+            ->post('/api/category', [
+                'name' => '',
+                'type' => ''
+            ]);
+
+        $response->assertStatus(422);
+        $response->assertJsonStructure(['success', 'errors' => ['name', 'type']]);
+        $response->assertJsonPath('success', false);
     }
 
     public function test_created_success()
@@ -34,8 +47,14 @@ class CategoryControllerApiTest extends TestCase
             ]);
 
         $response->assertStatus(201);
-        $response->assertJsonStructure(['data' => ['code', 'name', 'type', 'created_at', 'updated_at']]);
-        $response->assertJsonPath('data.name', 'example');
+        $response->assertJsonStructure([
+            'success',
+            'data' => [
+                'category' => ['code', 'name', 'type', 'created_at', 'updated_at']
+            ]
+        ]);
+        $response->assertJsonPath('success', true);
+        $response->assertJsonPath('data.category.name', 'example');
     }
 
     public function test_get_category_but_return_null()
