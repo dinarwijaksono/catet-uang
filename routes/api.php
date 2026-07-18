@@ -8,12 +8,11 @@ use App\Http\Controllers\Api\ReportControllerApi;
 use App\Http\Controllers\Api\TransactionControllerApi;
 use App\Http\Controllers\Api\UploadFileControllerApi;
 use App\Http\Middleware\HasTokenMiddleware;
-use App\Http\Middleware\MissingTokenMiddelware;
 use Illuminate\Support\Facades\Route;
 
 // AuthController
-Route::post('/register', [AuthControllerApi::class, 'register'])->middleware(MissingTokenMiddelware::class);
-Route::post('/login', [AuthControllerApi::class, 'login'])->middleware(MissingTokenMiddelware::class);
+Route::post('/register', [AuthControllerApi::class, 'register']);
+Route::post('/login', [AuthControllerApi::class, 'login']);
 Route::get('/user', [AuthControllerApi::class, 'findByToken'])->middleware([HasTokenMiddleware::class]);
 Route::delete('/logout', [AuthControllerApi::class, 'logout'])->middleware(HasTokenMiddleware::class);
 
