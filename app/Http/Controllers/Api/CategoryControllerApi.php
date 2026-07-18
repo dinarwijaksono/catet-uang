@@ -49,7 +49,7 @@ class CategoryControllerApi extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Kategori tidak ditemukan.'
-            ], 400);
+            ], 422);
         }
 
         return response()->json([
@@ -97,21 +97,23 @@ class CategoryControllerApi extends Controller
         $token = $request->header('api-token');
         $user = $this->userService->findByToken($token);
 
-        $category = $this->categoryService->findByCode($user->user_id, $request->code);
+        $category = $this->categoryService->findByCode($user->id, $request->code);
 
         if (!$category) {
             return response()->json([
+                'success' => false,
                 'message' => 'Kategori tidak ditemukan.'
-            ], 400);
+            ], 422);
         }
 
-        if ($this->categoryService->checkIsStillUse($user->user_id, $category->id)) {
+        if ($this->categoryService->checkIsStillUse($user->id, $category->id)) {
             return response()->json([
+                'success' => false,
                 'message' => 'Tidak bisa menghapus kategori yang masih digunakan.'
             ], 400);
         }
 
-        $this->categoryService->delete($user->user_id, $request->code);
+        $this->categoryService->delete($user->id, $request->code);
 
         return response()->json([], 204);
     }

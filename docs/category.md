@@ -70,7 +70,7 @@ Status code: 200 Ok
 }
 ```
 
-Status code: 400 Ok
+Status code: 422
 ```json
 {
     "success": false,
@@ -178,13 +178,6 @@ Status code: 400 Bad Request
 ```json
 {
     "Message": "Tidak bisa menghapus kategori yang masih digunakan."
-} 
-```
-
-Status code: 401 Unauthorized
-```json
-{
-    "Message": "Token tidak valid."
 } 
 ```
 
