@@ -75,7 +75,11 @@ class AuthControllerApiTest extends TestCase
         $response = $this->post('/api/login');
 
         $response->assertStatus(422);
-        $response->assertJsonStructure(['errors' => ['email', 'password']]);
+        $response->assertJsonStructure([
+            'success',
+            'errors' => ['email', 'password']
+        ]);
+        $response->assertJsonPath('success', false);
     }
 
     public function test_login_but_email_not_exist()
@@ -86,8 +90,12 @@ class AuthControllerApiTest extends TestCase
         ]);
 
         $response->assertStatus(400);
-        $response->assertJsonStructure(['errors' => ['general']]);
+        $response->assertJsonStructure([
+            'success',
+            'errors' => ['general']
+        ]);
         $response->assertJsonPath('errors.general.0', 'Email atau password salah.');
+        $response->assertJsonPath('success', false);
     }
 
     public function test_login_but_password_is_wrong()
@@ -100,8 +108,12 @@ class AuthControllerApiTest extends TestCase
         ]);
 
         $response->assertStatus(400);
-        $response->assertJsonStructure(['errors' => ['general']]);
+        $response->assertJsonStructure([
+            'success',
+            'errors' => ['general']
+        ]);
         $response->assertJsonPath('errors.general.0', 'Email atau password salah.');
+        $response->assertJsonPath('success', false);
     }
 
     public function test_login_success()
@@ -114,7 +126,14 @@ class AuthControllerApiTest extends TestCase
         ]);
 
         $response->assertStatus(200);
-        $response->assertJsonStructure(['data' => ['api_token', 'expired_token', 'name', 'email']]);
+        $response->assertJsonStructure([
+            'success',
+            'data' => [
+                'user' => ['name', 'email', 'created_at', 'updated_at'],
+                'token' => ['api_token', 'expired_at', 'created_at', 'updated_at']
+            ]
+        ]);
+        $response->assertJsonPath('success', true);
     }
 
     public function test_get_user_with_token_but_token_empty()

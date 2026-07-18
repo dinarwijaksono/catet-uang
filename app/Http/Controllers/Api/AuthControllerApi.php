@@ -43,53 +43,46 @@ class AuthControllerApi extends Controller
 
     public function login(LoginRequest $request): ?JsonResponse
     {
-        try {
-            $user = $this->userService->findByEmail($request->email);
+        $user = $this->userService->findByEmail($request->email);
 
-            if (!$user) {
-                Log::warning('login failed, email does not exist.');
-
-                return response()->json([
-                    'errors' => [
-                        'general' => ['Email atau password salah.']
-                    ]
-                ], 400);
-            }
-
-            if (!Hash::check($request->password, $user->password)) {
-                Log::warning('login failed, password is wrong.', [
-                    'user_id' => $user->id
-                ]);
-
-                return response()->json([
-                    'errors' => [
-                        'general' => ['Email atau password salah.']
-                    ]
-                ], 400);
-            }
-
-            $token = $this->apiTokenService->create($user->id);
-
-            Log::info('login success', [
-                'user_id' => $user->id,
-                'token_id' => $token->id
-            ]);
+        if (!$user) {
+            Log::warning('login failed, email does not exist.');
 
             return response()->json([
-                'data' => new UserResource($user),
-                'token' => new TokenResource($token)
-            ], 200);
-        } catch (\Throwable $th) {
-            Log::error('login failed.', [
-                'message' => $th->getMessage()
-            ]);
-
-            return response()->json([
+                'success' => false,
                 'errors' => [
-                    'general' => ['Terdapat kesalahan.']
+                    'general' => ['Email atau password salah.']
                 ]
             ], 400);
         }
+
+        if (!Hash::check($request->password, $user->password)) {
+            Log::warning('login failed, password is wrong.', [
+                'user_id' => $user->id
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'errors' => [
+                    'general' => ['Email atau password salah.']
+                ]
+            ], 400);
+        }
+
+        $token = $this->apiTokenService->create($user->id);
+
+        Log::info('login success', [
+            'user_id' => $user->id,
+            'token_id' => $token->id
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'user' => new UserResource($user),
+                'token' => new TokenResource($token)
+            ]
+        ], 200);
     }
 
     public function findByToken(Request $request)
