@@ -81,11 +81,14 @@ class CategoryControllerApi extends Controller
         $token = $request->header('api-token');
         $user = $this->userService->findByToken($token);
 
-        $category = $this->categoryService->getAll($user->user_id);
+        $category = $this->categoryService->getAll($user->id);
 
         return response()->json([
-            'data' => CategoryResource::collection($category->sortBy('name')),
-            'category_count' => $category->count()
+            "success" => true,
+            'data' => [
+                'category' => CategoryResource::collection($category),
+                'category_count' => $category->count()
+            ]
         ], 200);
     }
 

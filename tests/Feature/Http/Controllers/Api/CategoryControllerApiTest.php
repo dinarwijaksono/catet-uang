@@ -108,8 +108,15 @@ class CategoryControllerApiTest extends TestCase
             ->get('/api/category/get-all');
 
         $response->assertStatus(200);
-        $response->assertJsonStructure(['data' => []]);
-        $response->assertJsonPath('category_count', 0);
+        $response->assertJsonStructure([
+            'success',
+            'data' => [
+                'category' => [],
+                'category_count'
+            ]
+        ]);
+        $response->assertJsonPath('success', true);
+        $response->assertJsonPath('data.category_count', 0);
     }
 
     public function test_get_all_success()
@@ -121,7 +128,14 @@ class CategoryControllerApiTest extends TestCase
             ->get('/api/category/get-all');
 
         $response->assertStatus(200);
-        $response->assertJsonStructure(['data' => [['code', 'name', 'type', 'created_at', 'updated_at']]]);
-        $response->assertJsonPath('category_count', 4);
+        $response->assertJsonStructure([
+            'success',
+            'data' => [
+                'category' => [['code', 'name', 'type', 'created_at', 'updated_at']],
+                'category_count'
+            ]
+        ]);
+        $response->assertJsonPath('success', true);
+        $response->assertJsonPath('data.category_count', 4);
     }
 }
