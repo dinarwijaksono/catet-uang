@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Service\UserService;
+use App\Service\ApiTokenService;
 use Carbon\Carbon;
 use Closure;
 use Illuminate\Http\Request;
@@ -30,11 +30,11 @@ class HasTokenMiddleware
             ], 401);
         }
 
-        $userService = App::make(UserService::class);
+        $apiTokenService = App::make(ApiTokenService::class);
 
-        $apiToken = $userService->findByToken($request->header('api-token'));
+        $userToken = $apiTokenService->getByToken($request->header('api-token'));
 
-        if (!$apiToken) {
+        if (!$userToken) {
             Log::warning('token tidak valid', [
                 'token' => $request->header('api-token')
             ]);
@@ -45,7 +45,7 @@ class HasTokenMiddleware
             ], 401);
         }
 
-        if (Carbon::parse($apiToken->expired_at)->diffInSeconds(now()) > 0) {
+        if (Carbon::parse($userToken->expired_at)->diffInSeconds(now()) > 0) {
             Log::warning('token sudah expired.', [
                 'token' => $request->header('api-token')
             ]);
