@@ -109,15 +109,13 @@ class UserService
         }
     }
 
-    public function findByToken(string $token): ?stdClass
+    public function findByToken(string $token): ?User
     {
         try {
-            $user = $this->apiTokenRepository->findByToken($token);
+            $userToken = $this->apiTokenRepository->findByToken($token);
+            $user = User::find($userToken->user_id);
 
-            Log::info('find by token success', [
-                'token' => $token,
-                // 'email' => $user->email
-            ]);
+            Log::info('find by token success', ['token' => $token]);
 
             return $user;
         } catch (\Throwable $th) {

@@ -88,7 +88,8 @@ class UserServiceTest extends TestCase
 
         $user = $this->userService->findByToken($api->token);
 
-        $this->assertInstanceOf(stdClass::class, $user);
+        $this->assertInstanceOf(User::class, $user);
+        $this->assertEquals($user->name, 'test');
     }
 
     public function test_find_by_token_return_null()
