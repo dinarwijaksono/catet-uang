@@ -195,6 +195,59 @@ class TransactionControllerApiTest extends TestCase
         $response->assertJsonPath('transaction_count', 2);
     }
 
+    public function test_get_all_paging_success_page_1()
+    {
+        $this->seed(CreateTransactionSeeder::class);
+        $this->seed(CreateTransactionSeeder::class);
+        $this->seed(CreateTransactionSeeder::class);
+
+        $response = $this->withHeader('api-token', $this->token->token)->get("/api/transaction/get-all-paging");
+
+        $response->assertStatus(200);
+        $response->assertJsonStructure([
+            'success',
+            'data' => [
+                'transaction_list' => [
+                    [
+                        'period' => ['id', 'period_date', 'period_name', 'is_close', 'created_at', 'updated_at'],
+                        'category' => ['code', 'name', 'type', 'created_at', 'updated_at'],
+                        'transaction' => ['code', 'date', 'income', 'spending', 'description', 'created_at', 'updated_at']
+                    ]
+                ],
+                'current_page',
+                'total_page'
+            ]
+        ]);
+        $response->assertJsonPath('success', true);
+    }
+
+    public function test_get_all_paging_success_page_2()
+    {
+        for ($i = 0; $i < 30; $i++) {
+            $this->seed(CreateTransactionSeeder::class);
+            $this->seed(CreateTransactionSeeder::class);
+        }
+
+        $response = $this->withHeader('api-token', $this->token->token)->get("/api/transaction/get-all-paging/2");
+
+        $response->assertStatus(200);
+        $response->assertJsonStructure([
+            'success',
+            'data' => [
+                'transaction_list' => [
+                    [
+                        'period' => ['id', 'period_date', 'period_name', 'is_close', 'created_at', 'updated_at'],
+                        'category' => ['code', 'name', 'type', 'created_at', 'updated_at'],
+                        'transaction' => ['code', 'date', 'income', 'spending', 'description', 'created_at', 'updated_at']
+                    ]
+                ],
+                'current_page',
+                'total_page'
+            ]
+        ]);
+        $response->assertJsonPath('success', true);
+    }
+
     public function test_get_summary_income_spending()
     {
         $this->seed(CreateTransactionSeeder::class);

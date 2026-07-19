@@ -203,18 +203,21 @@ class TransactionControllerApi extends Controller
         ], 200);
     }
 
-    public function getAllPaging(Request $request)
+    public function getAllPaging(Request $request, int $page = 1)
     {
         $token = $request->header('api-token');
         $user = $this->userService->findByToken($token);
 
-        $transaction = $this->transactionService->getAllPaging($user->user_id, $request->page);
-        $amountTransaction = $this->transactionService->amountTransaction($user->user_id);
+        $transaction = $this->transactionService->getAllPaging($user->id, $page);
+        $amountTransaction = $this->transactionService->amountTransaction($user->id);
 
         return response()->json([
-            'data' => TransactionResource::collection($transaction),
-            'current_page' => ceil($request->page),
-            'total_pages' => ceil($amountTransaction / 50)
+            "success" => true,
+            "data" => [
+                "transaction_list" => TransactionResource::collection($transaction),
+                'current_page' => ceil($request->page),
+                'total_page' => ceil($amountTransaction / 50)
+            ]
         ], 200);
     }
 
