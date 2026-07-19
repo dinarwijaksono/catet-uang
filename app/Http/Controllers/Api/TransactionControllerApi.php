@@ -49,6 +49,7 @@ class TransactionControllerApi extends Controller
     {
         if ($request->value <= 0) {
             return response()->json([
+                'success' => false,
                 'errors' => [
                     'value' => ['Value tidak boleh bernilai 0 atau lebih kecil.']
                 ]
@@ -58,10 +59,11 @@ class TransactionControllerApi extends Controller
         $token = $request->header('api-token');
         $user = $this->userService->findByToken($token);
 
-        $category = $this->categoryService->findByCode($user->user_id, $request->category);
+        $category = $this->categoryService->findByCode($user->id, $request->category);
 
         if (is_null($category)) {
             return response()->json([
+                'success' => false,
                 'errors' => [
                     'type' => ['Type tidak sesuai.'],
                     'category' => ['Kategori tidak ditemukan.']
@@ -71,6 +73,7 @@ class TransactionControllerApi extends Controller
 
         if ($request->type != $category->type) {
             return response()->json([
+                'success' => false,
                 'errors' => [
                     'type' => ['Type tidak sesuai.'],
                     'category' => ['Kategori tidak sesuai dengan type.']
@@ -82,7 +85,7 @@ class TransactionControllerApi extends Controller
         $spending = $request->type == 'spending' ? $request->value : 0;
 
         $transaction = $this->transactionService->create(
-            $user->user_id,
+            $user->id,
             $category->id,
             $request->date,
             $request->description,
@@ -91,6 +94,7 @@ class TransactionControllerApi extends Controller
         );
 
         return response()->json([
+            'success' => true,
             'data' => new TransactionResource($transaction)
         ], 201);
     }

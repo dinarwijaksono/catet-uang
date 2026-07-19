@@ -11,13 +11,14 @@ use Database\Seeders\CreateTransactionSeeder;
 use Database\Seeders\CreateUserWithTokenSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Collection;
 use Tests\TestCase;
 
 class TransactionControllerApiTest extends TestCase
 {
-    protected $user;
-    protected $token;
-    protected $category;
+    protected User $user;
+    protected ApiToken $token;
+    protected Collection $category;
 
     public function setUp(): void
     {
@@ -28,7 +29,7 @@ class TransactionControllerApiTest extends TestCase
         $this->token = ApiToken::first();
 
         $this->seed(CreateCategorySeeder::class);
-        $this->category = Category::all();
+        $this->category = Category::get();
     }
 
     public function test_get_periods_success()
@@ -51,8 +52,12 @@ class TransactionControllerApiTest extends TestCase
     {
         $response = $this->withHeader('api-token', $this->token->token)->post('/api/transaction');
 
-        $response->assertStatus(400);
-        $response->assertJsonStructure(['errors' => ['date', 'type', 'category', 'value', 'description']]);
+        $response->assertStatus(422);
+        $response->assertJsonStructure([
+            'success',
+            'errors' => ['date', 'type', 'category', 'value', 'description']
+        ]);
+        $response->assertJsonPath('success', false);
     }
 
     public function test_create_transaction_but_value_0()
@@ -65,7 +70,9 @@ class TransactionControllerApiTest extends TestCase
             'description' => 'example description'
         ]);
 
-        $response->assertStatus(400);
+        $response->assertStatus(422);
+        $response->assertJsonStructure(['success', 'errors' => ['value']]);
+        $response->assertJsonPath('success', false);
         $response->assertJsonPath('errors.value.0', 'Value tidak boleh bernilai 0 atau lebih kecil.');
 
         $response2 = $this->withHeader('api-token', $this->token->token)->post('/api/transaction', [
@@ -76,7 +83,9 @@ class TransactionControllerApiTest extends TestCase
             'description' => 'example description'
         ]);
 
-        $response2->assertStatus(400);
+        $response2->assertStatus(422);
+        $response2->assertJsonStructure(['success', 'errors' => ['value']]);
+        $response2->assertJsonPath('success', false);
         $response2->assertJsonPath('errors.value.0', 'Value tidak boleh bernilai 0 atau lebih kecil.');
     }
 
@@ -85,12 +94,21 @@ class TransactionControllerApiTest extends TestCase
         $response = $this->withHeader('api-token', $this->token->token)->post('/api/transaction', [
             'date' => '2025-07-15',
             'type' => 'income',
-            'category' => $this->category->where('type', 'income')->first()->id,
+            'category' => $this->category->where('type', 'income')->first()->code,
             'value' => 20000,
             'description' => 'example description'
         ]);
 
         $response->assertStatus(201);
+        $response->assertJsonStructure([
+            'success',
+            'data' => [
+                'period' => ['id', 'period_date', 'period_name', 'is_close', 'created_at', 'updated_at'],
+                'category' => ['code', 'name', 'type', 'created_at', 'updated_at'],
+                'transaction' => ['code', 'date', 'income', 'spending', 'description', 'created_at', 'updated_at']
+            ]
+        ]);
+        $response->assertJsonPath('success', true);
         $this->assertDatabaseHas('transactions', [
             'description' => 'example description',
             'income' => 20000,
@@ -100,11 +118,21 @@ class TransactionControllerApiTest extends TestCase
         $response = $this->withHeader('api-token', $this->token->token)->post('/api/transaction', [
             'date' => '2025-07-15',
             'type' => 'spending',
-            'category' => $this->category->where('type', 'spending')->first()->id,
+            'category' => $this->category->where('type', 'spending')->first()->code,
             'value' => 20000,
             'description' => 'example description 2'
         ]);
+
         $response->assertStatus(201);
+        $response->assertJsonStructure([
+            'success',
+            'data' => [
+                'period' => ['id', 'period_date', 'period_name', 'is_close', 'created_at', 'updated_at'],
+                'category' => ['code', 'name', 'type', 'created_at', 'updated_at'],
+                'transaction' => ['code', 'date', 'income', 'spending', 'description', 'created_at', 'updated_at']
+            ]
+        ]);
+        $response->assertJsonPath('success', true);
         $this->assertDatabaseHas('transactions', [
             'description' => 'example description 2',
             'income' => 0,

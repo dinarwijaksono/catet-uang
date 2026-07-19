@@ -35,6 +35,7 @@ class CreateTransactionRequest extends FormRequest
     protected function failedValidation(Validator $validator)
     {
         throw new HttpResponseException(response()->json([
+            'success' => false,
             'errors' => $validator->errors()
         ], 422));
     }

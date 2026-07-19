@@ -21,6 +21,7 @@ http header
 Status code: 201 created 
 ```json
 {
+    "success": true,
     "data": {
         "period": {
             "id": 12,
