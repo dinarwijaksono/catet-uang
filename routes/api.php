@@ -39,13 +39,13 @@ Route::controller(TransactionControllerApi::class)
         Route::get('/get-by-date/{date}', 'getByDate');
         Route::get('/get-all-paging', 'getAllPaging');
         Route::get('/get-all-paging/{page}', 'getAllPaging');
+        Route::delete('/{code}', 'delete');
     });
 
 Route::get('/transaction/get-summary-income-spending', [TransactionControllerApi::class, 'getSummaryIncomeSpending'])->middleware(HasTokenMiddleware::class);
 Route::get('/transaction/get-summary-income-spending/{page}', [TransactionControllerApi::class, 'getSummaryIncomeSpending'])->middleware(HasTokenMiddleware::class);
 Route::get('/transaction/get-period', [TransactionControllerApi::class, 'getPeriods'])->middleware(HasTokenMiddleware::class);
 Route::put('/transaction/{code}', [TransactionControllerApi::class, 'updateTransaction'])->middleware(HasTokenMiddleware::class);
-Route::delete('/transaction/{code}', [TransactionControllerApi::class, 'delete'])->middleware(HasTokenMiddleware::class);
 
 // UploadFIle
 Route::controller(UploadFileControllerApi::class)

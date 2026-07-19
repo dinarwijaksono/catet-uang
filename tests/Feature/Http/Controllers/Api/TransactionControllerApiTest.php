@@ -287,6 +287,13 @@ class TransactionControllerApiTest extends TestCase
         ]);
     }
 
+    public function test_delete_but_code_invalid()
+    {
+        $response = $this->withHeader('api-token', $this->token->token)->delete("/api/transaction/aaaabbb");
+
+        $response->assertStatus(204);
+    }
+
     public function test_delete_success()
     {
         $this->seed(CreateTransactionSeeder::class);

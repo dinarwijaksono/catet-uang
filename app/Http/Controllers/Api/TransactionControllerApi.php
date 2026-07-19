@@ -287,7 +287,7 @@ class TransactionControllerApi extends Controller
         $token = $request->header('api-token');
         $user = $this->userService->findByToken($token);
 
-        $this->transactionService->delete($user->user_id, $request->code);
+        $this->transactionService->delete($user->id, $request->code);
 
         return response()->json([], 204);
     }

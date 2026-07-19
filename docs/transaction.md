@@ -502,10 +502,3 @@ http header
 
 **Contoh Respon:** 
 Status code: 204 No Content
-
-Status code: 401 Unauthorized
-```json
-{
-    "Message": "Token tidak valid."
-} 
-```
