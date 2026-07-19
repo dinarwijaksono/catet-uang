@@ -69,6 +69,10 @@ Status code: 422 Unprocesssable Content
 } 
 ```
 
+
+
+
+
 ### `POST /api/transaction/create-from-text`
 Membuat 1 atau banyak transaksi baru dari text.
 
@@ -118,7 +122,8 @@ Status code: 422 Unprocesssable Content
 
 
 
-### `GET /api/transaction/{code}`
+
+### `GET /api/transaction/get-by-code/{code}`
 Mengambil 1 transaksi berdasarkan kodenya.
 
 **Contoh Request:**
@@ -129,6 +134,7 @@ http header
 Status code: 201 created 
 ```json
 {
+    "success": true,
     "data": {
         "period": {
             "id": 12,
@@ -158,10 +164,11 @@ Status code: 201 created
 }
 ```
 
-Status code: 422 Unprocesssable Content
+Status code: 400
 - jika kode transaksi yang dikirim tidak ada di database
 ```json
 {
+    "success": false,
     "Message": "Transaksi tidak ditemukan."
 } 
 ```
@@ -169,9 +176,12 @@ Status code: 422 Unprocesssable Content
 Status code: 401 Unauthorized
 ```json
 {
+    "success": false,
     "Message": "Token tidak valid."
 } 
 ```
+
+
 
 
 

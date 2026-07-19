@@ -141,15 +141,17 @@ class TransactionControllerApi extends Controller
         $token = $request->header('api-token');
         $user = $this->userService->findByToken($token);
 
-        $transaction = $this->transactionService->findByCode($user->user_id, $request->code);
+        $transaction = $this->transactionService->findByCode($user->id, $request->code);
 
         if (is_null($transaction)) {
             return response()->json([
+                'success' => false,
                 'message' => 'Transaksi tidak ditemukan.'
-            ], 422);
+            ], 400);
         }
 
         return response()->json([
+            'success' => true,
             'data' => new TransactionResource($transaction)
         ], 200);
     }

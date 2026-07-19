@@ -35,7 +35,7 @@ Route::controller(TransactionControllerApi::class)
         Route::get('/get-by-period/{periodId}', 'getByPeriod');
         Route::post('/', 'create');
         Route::post('/create-from-text', 'createFromText');
-        Route::get('/{code}', 'getByCode');
+        Route::get('/get-by-code/{code}', 'getByCode');
         Route::get('/get-by-date/{date}', 'getByDate');
     });
 

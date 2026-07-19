@@ -140,6 +140,33 @@ class TransactionControllerApiTest extends TestCase
         ]);
     }
 
+    public function test_get_by_code_but_code_is_wrong()
+    {
+        $response = $this->withHeader('api-token', $this->token->token)->get("/api/transaction/get-by-code/aaaabbbb");
+
+        $response->assertStatus(400);
+        $response->assertJsonStructure(['success', 'message']);
+        $response->assertJsonPath('success', false);
+        $response->assertJsonPath('message', 'Transaksi tidak ditemukan.');
+    }
+
+    public function test_get_by_code_success()
+    {
+        $this->seed(CreateTransactionSeeder::class);
+        $transaction = Transaction::first();
+
+        $response = $this->withHeader('api-token', $this->token->token)->get("/api/transaction/get-by-code/$transaction->code");
+
+        $response->assertStatus(200);
+        $response->assertJsonStructure(
+            ['success', 'data' => [
+                'period' => ['id', 'period_date', 'period_name', 'is_close', 'created_at', 'updated_at'],
+                'category' => ['code', 'name', 'type', 'created_at', 'updated_at'],
+                'transaction' => ['code', 'date', 'income', 'spending', 'description', 'created_at', 'updated_at']
+            ]]
+        );
+        $response->assertJsonPath('success', true);
+    }
 
     public function test_get_by_date_success()
     {
