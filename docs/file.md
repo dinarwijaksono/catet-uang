@@ -19,6 +19,7 @@ Status code: 200 Ok
 Status code: 401 Unauthorized
 ```json
 {
+    "error": false,
     "Message": "Token tidak valid."
 } 
 ```

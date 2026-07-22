@@ -50,17 +50,19 @@ Route::put('/transaction/{code}', [TransactionControllerApi::class, 'updateTrans
 // UploadFIle
 Route::controller(UploadFileControllerApi::class)
     ->middleware(HasTokenMiddleware::class)
+    ->prefix('file')
     ->group(function () {
-        Route::post('/file/csv-upload', 'uploadCsv');
-        Route::get('/file/get-all', 'getAll');
-        Route::post('/file/csv-generate/{fileId}', 'generatCsv');
+        Route::post('/csv-upload', 'uploadCsv');
+        Route::get('/get-all', 'getAll');
+        Route::post('/csv-generate/{fileId}', 'generatCsv');
     });
 
 // FileFormat
 Route::controller(FileFormatControllerApi::class)
     ->middleware(HasTokenMiddleware::class)
+    ->prefix('file')
     ->group(function () {
-        Route::post('/file/csv-format-download', 'downloadCsv');
+        Route::post('/csv-format-download', 'downloadCsv');
     });
 
 // period
