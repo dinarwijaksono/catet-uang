@@ -72,12 +72,13 @@ class UploadFileControllerApi extends Controller
 
     public function generatCsv(Request $request, int $fileId)
     {
-        $api = $request->header('api-token');
-        $token = $this->userService->findByToken($api);
+        $userToken = $request->header('api-token');
+        $user = $this->userService->findByToken($userToken);
 
         $fileUpload = $this->fileUploadService->findById($fileId);
         if (!$fileUpload) {
             return response()->json([
+                'success' => false,
                 'errors' => ["general" => ["File rusak."]]
             ], 400);
         }
@@ -87,12 +88,14 @@ class UploadFileControllerApi extends Controller
 
         if (!$storage->exists($path)) {
             return response()->json([
+                'success' => false,
                 'errors' => ["general" => ["File rusak."]]
             ], 400);
         }
 
         if ($fileUpload->is_generate) {
             return response()->json([
+                'success' => false,
                 'errors' => ["general" => ["File sudah digenerate."]]
             ], 400);
         }
@@ -107,23 +110,25 @@ class UploadFileControllerApi extends Controller
 
             $error .= '.';
 
-            $this->fileUploadService->update($token->user_id, $fileUpload->file_name, $error);
+            $this->fileUploadService->update($user->id, $fileUpload->file_name, $error);
         }
 
         if (empty($transaction['result'])) {
-            $this->fileUploadService->update($token->user_id, $fileUpload->file_name, "isi file kosong");
+            $this->fileUploadService->update($user->id, $fileUpload->file_name, "isi file kosong");
             return response()->json([
+                'success' => false,
                 'errors' => ["general" => ["Isi file kosong."]]
             ], 422);
         }
 
-        $this->transactionService->createFromArray($token->user_id, $transaction['result']);
+        $this->transactionService->createFromArray($user->id, $transaction['result']);
 
         if ($error == '') {
-            $this->fileUploadService->update($token->user_id, $fileUpload->file_name, "Generate success");
+            $this->fileUploadService->update($user->id, $fileUpload->file_name, "Generate success");
         }
 
         return response()->json([
+            'success' => true,
             'message' => "File berhasil digenerate."
         ], 200);
     }

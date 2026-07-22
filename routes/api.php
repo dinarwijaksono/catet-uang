@@ -54,7 +54,7 @@ Route::controller(UploadFileControllerApi::class)
     ->group(function () {
         Route::post('/csv-upload', 'uploadCsv');
         Route::get('/get-all', 'getAll');
-        Route::post('/csv-generate/{fileId}', 'generatCsv');
+        Route::patch('/csv-generate/{fileId}', 'generatCsv');
     });
 
 // FileFormat

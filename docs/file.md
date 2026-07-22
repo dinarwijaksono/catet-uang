@@ -19,8 +19,8 @@ Status code: 200 Ok
 Status code: 401 Unauthorized
 ```json
 {
-    "error": false,
-    "Message": "Token tidak valid."
+    "success": false,
+    "message": "Token tidak valid."
 } 
 ```
 
@@ -43,7 +43,7 @@ Status code: 201 Created
 ```json
 {
     "success": true,
-    "Message": "File berhasil diupload."
+    "message": "File berhasil diupload."
 } 
 ```
 
@@ -61,7 +61,7 @@ Status code: 401 Unauthorized
 ```json
 {
     "success": false,
-    "Message": "Token tidak valid."
+    "message": "Token tidak valid."
 } 
 ```
 
@@ -101,7 +101,7 @@ Status code: 401 Unauthorized
 ```json
 {
     "success": false,
-    "Message": "Token tidak valid."
+    "message": "Token tidak valid."
 } 
 ```
 
@@ -110,7 +110,7 @@ Status code: 401 Unauthorized
 
 
 
-### `PUT /api/file/csv-generate/{id-file}`
+### `PATCH /api/file/csv-generate/{id-file}`
 parsing data dari csv yang sudah diupload ke db.
 
 **Contoh Request:**
@@ -121,7 +121,8 @@ http header
 Status code: 200 Ok
 ```json
 {
-    "Message": "File berhasil digenerate."
+    "success": true,
+    "message": "File berhasil digenerate."
 }
 ```
 
@@ -129,6 +130,7 @@ Status code: 422 validate error
 Format tidak sesuai
 ```json
 {
+    "success": false,
     "errors": [{"general": ["Isi file kosong."]}]
 } 
 ```
@@ -137,6 +139,7 @@ Status code: 400 Bad Request
 File tidak ada di storage
 ```json
 {
+    "success": false,
     "errors": [{"general": ["File rusak."]}]
 } 
 ```
@@ -144,6 +147,7 @@ File tidak ada di storage
 Status code: 401 Unauthorized
 ```json
 {
-    "Message": "Token tidak valid."
+    "success": false,
+    "message": "Token tidak valid."
 } 
 ```
