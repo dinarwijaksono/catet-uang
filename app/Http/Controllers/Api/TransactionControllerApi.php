@@ -215,7 +215,7 @@ class TransactionControllerApi extends Controller
             "success" => true,
             "data" => [
                 "transaction_list" => TransactionResource::collection($transaction),
-                'current_page' => ceil($request->page),
+                'current_page' => ceil($page),
                 'total_page' => ceil($amountTransaction / 50)
             ]
         ], 200);

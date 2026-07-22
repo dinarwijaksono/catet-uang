@@ -277,7 +277,7 @@ Status code: 401 Unauthorized
 
 
 
-### `GET /api/transaction/all/{page}`
+### `GET /api/transaction/get-all-paging/{page}`
 Mengambil semua transaksi tetapi di paging 50 transaksi.
 
 **Contoh Request:**
