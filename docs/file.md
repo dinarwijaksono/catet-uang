@@ -81,27 +81,18 @@ http header
 Status code: 200 Ok
 ```json
 {
+    "success": true,
     "data": {
-        [
-            {
+        "file": {
+            [
                 "original_name": "[-file-name-]",
                 "file_name": "[-file-name-]",
                 "is_generate": false,
                 "message": "[-string-]",
                 "created_at": "10:11, 1 Januari 2026",
                 "updated_at": "10:11, 1 Januari 2026",
-            }
-        ],
-        [
-            {
-                "original_name": "[-file-name-]",
-                "file_name": "[-file-name-]",
-                "is_generate": false,
-                "message": "[-string-]",
-                "created_at": "10:11, 1 Januari 2026",
-                "updated_at": "10:11, 1 Januari 2026",
-            }
-        ]
+            ]
+        }
     }
 }
 ```
@@ -109,9 +100,14 @@ Status code: 200 Ok
 Status code: 401 Unauthorized
 ```json
 {
+    "success": false,
     "Message": "Token tidak valid."
 } 
 ```
+
+
+
+
 
 
 ### `PUT /api/file/csv-generate/{id-file}`

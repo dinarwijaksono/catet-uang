@@ -60,10 +60,13 @@ class UploadFileControllerApi extends Controller
         $token = $request->header('api-token');
         $user = $this->userService->findByToken($token);
 
-        $file = $this->fileUploadService->getAll($user->user_id);
+        $file = $this->fileUploadService->getAll($user->id);
 
         return response()->json([
-            "data" => FileResource::collection($file)
+            "success" => true,
+            "data" => [
+                "file" => FileResource::collection($file)
+            ]
         ], 200);
     }
 
