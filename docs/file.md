@@ -25,6 +25,10 @@ Status code: 401 Unauthorized
 ```
 
 
+
+
+
+
 ### `POST /api/file/csv-upload`
 Untuk mengupload file yang berformat csv
 
@@ -38,6 +42,7 @@ multipart form
 Status code: 201 Created
 ```json
 {
+    "success": true,
     "Message": "File berhasil diupload."
 } 
 ```
@@ -45,6 +50,7 @@ Status code: 201 Created
 Status code: 422 Unauthorized
 ```json
 {
+    "success": false,
     "errors": {
         "file": "[-pesan-error-]"
     }
@@ -54,9 +60,13 @@ Status code: 422 Unauthorized
 Status code: 401 Unauthorized
 ```json
 {
+    "success": false,
     "Message": "Token tidak valid."
 } 
 ```
+
+
+
 
 
 

@@ -40,15 +40,17 @@ class UploadFileControllerApi extends Controller
 
         if ($validate->fails()) {
             return response()->json([
+                'success' => false,
                 'errors' => $validate->errors()
             ], 422);
         }
 
-        $file = $this->fileUploadService->create($user->user_id, $request->file->getClientOriginalName());
+        $file = $this->fileUploadService->create($user->id, $request->file->getClientOriginalName());
 
         $request->file->storeAs('file_for_import', $file->file_name, 'public-custom');
 
         return response()->json([
+            "success" => true,
             'message' => "File berhasil diupload."
         ], 201);
     }
