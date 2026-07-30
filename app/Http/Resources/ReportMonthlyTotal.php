@@ -15,13 +15,11 @@ class ReportMonthlyTotal extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return [
+        return  [
             'period' => new PeriodResource(Period::find($this->period)),
-            'data' => [
-                'total_income' => $this->total_income,
-                'total_spending' => $this->total_spending,
-                'difference' => $this->total_income - $this->total_spending
-            ]
+            'total_income' => $this->total_income,
+            'total_spending' => $this->total_spending,
+            'difference' => $this->total_income - $this->total_spending
         ];
     }
 }

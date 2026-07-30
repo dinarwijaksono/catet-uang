@@ -23,7 +23,7 @@ Status code: 200 success
 
 
 
-### `GET /api/report/ttotal-income-spending-every-period`
+### `GET /api/report/total-income-spending-every-period`
 Mengembil total pemasukan (total_income) dan total pengeluaran (total_spending) perbulan (period).
 
 **Contoh Request:**
@@ -34,49 +34,34 @@ http header
 Status code: 200 success 
 ```json
 {
+    "success": true,
     "data": {[
         {
             "period": {
                 "id": 1234,
+                "period_date": 12345,
                 "period_name": "januari 2026",
-                "i_close": false,
+                "is_close": false,
                 "created_at": "10:11, 01-10-2025",
                 "updated_at": "10:11, 01-10-2025",
-            },
-            "data": {
-                "total_income": 1234,
-                "total_spending": 1234,
-                "difference": 1234
-            }
+            },            
+            "total_income": 1234,
+            "total_spending": 1234,
+            "difference": 1234            
         }, 
         {
             "period": {
                 "id": 1234,
-                "period_name": "Februari 2026",
-                "i_close": false,
+                "period_date": 12345,
+                "period_name": "januari 2026",
+                "is_close": false,
                 "created_at": "10:11, 01-10-2025",
                 "updated_at": "10:11, 01-10-2025",
-            },
-            "data": {
-                "total_income": 1234,
-                "total_spending": 1234,
-                "difference": 1234
-            }
-        } 
+            },            
+            "total_income": 1234,
+            "total_spending": 1234,
+            "difference": 1234            
+        }, 
     ]}
 }
-```
-
-Status code: 401 Unauthorized
-```json
-{
-    "Message": "Token tidak valid."
-} 
-```
-
-Status code: 419 
-```json
-{
-    "Message": "Token sudah expired."
-} 
 ```
