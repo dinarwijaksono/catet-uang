@@ -16,7 +16,8 @@ class ReportTotalIncomeSpendingResource extends JsonResource
     {
         return [
             'total_income' => $this->total_income,
-            'total_spending' => $this->total_spending
+            'total_spending' => $this->total_spending,
+            'difference' => $this->total_income - $this->total_spending
         ];
     }
 }

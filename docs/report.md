@@ -12,25 +12,13 @@ http header
 Status code: 200 success 
 ```json
 {
+    "success": true,
     "data": {
         "total_income": 10000,
-		"total_spending": 1000
+		"total_spending": 1000,
+        "difference": 0
     }
 }
-```
-
-Status code: 401 Unauthorized
-```json
-{
-    "Message": "Token tidak valid."
-} 
-```
-
-Status code: 419 
-```json
-{
-    "Message": "Token sudah expired."
-} 
 ```
 
 

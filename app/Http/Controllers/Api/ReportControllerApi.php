@@ -26,30 +26,18 @@ class ReportControllerApi extends Controller
 
     public function getTotalIncomeSpending(Request $request)
     {
-        try {
-            $user = $this->userService->findByToken($request->header('api-token'));
+        $user = $this->userService->findByToken($request->header('api-token'));
 
-            $data = $this->reportService->getTotalIncomeSpending($user->user_id);
+        $data = $this->reportService->getTotalIncomeSpending($user->id);
 
-            Log::info('get total income spending success', [
-                'token' => $request->header('api-token'),
-            ]);
+        Log::info('get total income spending success', [
+            'token' => $request->header('api-token'),
+        ]);
 
-            return response()->json([
-                'data' => new ReportTotalIncomeSpendingResource($data)
-            ], 200);
-        } catch (\Exception $th) {
-            Log::error('get total income spending failed', [
-                'token' => $request->header('api-token'),
-                'file' => $th->getFile(),
-                'line' => $th->getLine(),
-                'message' => $th->getMessage()
-            ]);
-
-            return response()->json([
-                'message' => $th->getMessage()
-            ], 400);
-        }
+        return response()->json([
+            'success' => true,
+            'data' => new ReportTotalIncomeSpendingResource($data)
+        ], 200);
     }
 
     public function getTotalIncomeSpendingEveryPeriod(Request $request)
