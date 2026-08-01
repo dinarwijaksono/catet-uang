@@ -12,13 +12,16 @@ http header
 Status code: 200 Ok
 ```json
 {
+    "success": true,
     "data": {
-        "id": "[id]",
-        "period_date": 1234656,
-        "perid_name": "Desember 2025",
-        "is_close": false,
-        "created_at": "10:11, 1 Januari 2026",
-        "updated_at": "10:11, 1 Januari 2026",
+        "period": {
+            "id": "[id]",
+            "period_date": 1234656,
+            "perid_name": "Desember 2025",
+            "is_close": false,
+            "created_at": "10:11, 1 Januari 2026",
+            "updated_at": "10:11, 1 Januari 2026",
+        }
     }
 }
 ```
@@ -27,11 +30,13 @@ Status code: 200 Ok
 Status code: 400
 ```json
 {
+   "success": false,
    "errors": {
         "general": ["Period tidak ditemukan."],
     }
 }
 ```
+
 
 
 

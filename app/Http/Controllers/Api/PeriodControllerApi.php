@@ -24,44 +24,33 @@ class PeriodControllerApi extends Controller
 
     public function getById(Request $request, int $id): JsonResponse
     {
-        try {
-            $user = $this->userService->findByToken($request->header('api-token'));
+        $user = $this->userService->findByToken($request->header('api-token'));
 
-            Log::info('get period by id success', [
-                'user_id' => $user->user_id
-            ]);
+        $period = Period::find($id);
 
-            $period = Period::find($id);
-
-            if (!$period) {
-                Log::warning('get period by id is empty.', [
-                    'user_id' => $user->user_id
-                ]);
-
-                return response()->json([
-                    'errors' => [
-                        'general' => 'Period tidak ditemukan.'
-                    ]
-                ], 400);
-            }
-
-            Log::info('get period by id success', [
+        if (!$period) {
+            Log::warning('get period by id is empty.', [
                 'user_id' => $user->user_id
             ]);
 
             return response()->json([
-                'data' => new PeriodResource($period),
-            ], 200);
-        } catch (\Throwable $th) {
-            Log::error('get period by id failed', [
-                'message' => $th->getMessage(),
-                'user_id' => $user->user_id
-            ]);
-
-            return response()->json([
-                'errors' => ['generate' => ['Terdapat kesalahan.']]
+                'success' => false,
+                'errors' => [
+                    'general' => 'Period tidak ditemukan.'
+                ]
             ], 400);
         }
+
+        Log::info('get period by id success', [
+            'user_id' => $user->user_id
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'period' => new PeriodResource($period)
+            ],
+        ], 200);
     }
 
     public function getAll(Request $request)

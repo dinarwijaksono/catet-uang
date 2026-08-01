@@ -3,6 +3,7 @@
 namespace Tests\Feature\Http\Controllers\Api;
 
 use App\Models\ApiToken;
+use App\Models\Period;
 use Database\Seeders\CreateCategorySeeder;
 use Database\Seeders\CreateTransactionSeeder;
 use Database\Seeders\CreateUserWithTokenSeeder;
@@ -25,6 +26,33 @@ class PeriodControllerApiTest extends TestCase
         $this->seed(CreateTransactionSeeder::class);
         $this->seed(CreateTransactionSeeder::class);
         $this->seed(CreateTransactionSeeder::class);
+    }
+
+    public function test_get_period_by_id_but_id_not_found()
+    {
+        $response = $this->withHeader('api-token', $this->userToken->token)
+            ->get("/api/period/get-by-id/100");
+
+        $response->assertStatus(400);
+        $response->assertJsonStructure(['success', 'errors' => ['general']]);
+        $response->assertJsonPath('success', false);
+    }
+
+    public function test_get_period_by_id_success()
+    {
+        $period = Period::first();
+
+        $response = $this->withHeader('api-token', $this->userToken->token)
+            ->get("/api/period/get-by-id/$period->id");
+
+        $response->assertStatus(200);
+        $response->assertJsonStructure([
+            'success',
+            'data' => [
+                'period' => ['id', 'period_date', 'period_name', 'is_close', 'created_at', 'updated_at']
+            ]
+        ]);
+        $response->assertJsonPath('success', true);
     }
 
     public function test_get_all_period_success()
