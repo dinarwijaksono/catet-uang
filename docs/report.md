@@ -65,3 +65,67 @@ Status code: 200 success
     ]}
 }
 ```
+
+
+
+
+### `GET /api/report/get-summary-each-category-by-period/{periodId}`
+Mengembil ringkasan setiap kategori berdasarkan period
+
+**Contoh Request:**
+http header
+    "api-token": "[string-random]"
+
+**Contoh Respon:** 
+Status code: 200 success 
+```json
+{
+    "success": true,
+    "data": {[
+        {
+            "period": {
+                "id": 1234,
+                "period_date": 12345,
+                "period_name": "januari 2026",
+                "is_close": false,
+                "created_at": "10:11, 01-10-2025",
+                "updated_at": "10:11, 01-10-2025",
+            },
+            "summary": {
+                [
+                    "category": {
+                        "code": "[string-random]",
+                        "name": "Makanan",
+                        "type": "spending",
+                        "created_at": "10:11, 1 Januari 2026",
+                        "updated_at": "10:11, 1 Januari 2026",
+                    },
+                    "total_income": 10000,
+                    "total_spending": 0
+                ],
+                [
+                    "category": {
+                        "code": "[string-random]",
+                        "name": "Makanan",
+                        "type": "spending",
+                        "created_at": "10:11, 1 Januari 2026",
+                        "updated_at": "10:11, 1 Januari 2026",
+                    },
+                    "total_income": 10000,
+                    "total_spending": 0
+                ]
+            }
+        }
+    ]}
+}
+```
+
+Status code: 400
+```json
+{
+    "success": true,
+    "errors": {
+        "general": ["Data tidak ditemukan."]
+    }
+}
+```
