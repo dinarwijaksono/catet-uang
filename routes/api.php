@@ -80,5 +80,6 @@ Route::controller(ReportControllerApi::class)
     ->middleware(HasTokenMiddleware::class)
     ->group(function () {
         Route::get('/total-income-spending', 'getTotalIncomeSpending');
+        Route::get('/summary-each-category-by-period/{periodId}', 'getSummaryEachCatgoryByPeriod');
         Route::get('/total-income-spending-every-period', 'getTotalIncomeSpendingEveryPeriod');
     });

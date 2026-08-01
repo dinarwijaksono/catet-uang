@@ -69,7 +69,7 @@ Status code: 200 success
 
 
 
-### `GET /api/report/get-summary-each-category-by-period/{periodId}`
+### `GET /api/report/summary-each-category-by-period/{periodId}`
 Mengembil ringkasan setiap kategori berdasarkan period
 
 **Contoh Request:**
@@ -123,7 +123,7 @@ Status code: 200 success
 Status code: 400
 ```json
 {
-    "success": true,
+    "success": false,
     "errors": {
         "general": ["Data tidak ditemukan."]
     }

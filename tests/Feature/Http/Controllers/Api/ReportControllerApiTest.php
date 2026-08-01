@@ -3,6 +3,7 @@
 namespace Tests\Feature\Http\Controllers\Api;
 
 use App\Models\ApiToken;
+use App\Models\Period;
 use App\Models\User;
 use Database\Seeders\CreateCategorySeeder;
 use Database\Seeders\CreateTransactionSeeder;
@@ -43,6 +44,47 @@ class ReportControllerApiTest extends TestCase
         $this->assertIsNumeric($response['data']['total_income']);
         $this->assertIsNumeric($response['data']['total_spending']);
         $this->assertIsNumeric($response['data']['difference']);
+    }
+
+    public function test_get_summary_each_category_by_period_fail_period_not_exist()
+    {
+        $this->seed(CreateTransactionSeeder::class);
+        $this->seed(CreateTransactionSeeder::class);
+        $this->seed(CreateTransactionSeeder::class);
+
+        $response = $this->withHeader('api-token', $this->token->token)
+            ->get("/api/report/summary-each-category-by-period/1000");
+
+        $response->assertJsonStructure(['success', 'errors' => ['general']]);
+        $response->assertJsonPath('success', false);
+        $response->assertJsonPath('errors.general', ['Data tidak ditemukan.']);
+    }
+
+    public function test_get_summary_each_category_by_period_success()
+    {
+        $this->seed(CreateTransactionSeeder::class);
+        $this->seed(CreateTransactionSeeder::class);
+        $this->seed(CreateTransactionSeeder::class);
+
+        $period = Period::first();
+
+        $response = $this->withHeader('api-token', $this->token->token)
+            ->get("/api/report/summary-each-category-by-period/$period->id");
+
+        $response->assertJsonStructure([
+            'success',
+            'data' => [
+                'period' => ['id', 'period_date', 'period_name', 'created_at', 'updated_at'],
+                'summary' => [
+                    [
+                        'category' => ['code', 'name', 'type', 'created_at', 'updated_at'],
+                        'total_income',
+                        'total_spending'
+                    ]
+                ]
+            ]
+        ]);
+        $response->assertJsonPath('success', true);
     }
 
     public function test_get_total_income_spending_every_period_success()
