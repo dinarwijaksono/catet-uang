@@ -2,6 +2,7 @@
 
 namespace App\Service;
 
+use App\Models\Transaction;
 use Illuminate\Support\Facades\DB;
 use stdClass;
 
@@ -20,6 +21,29 @@ class ReportService
                 return $row;
             })
             ->first();
+    }
+
+    public function getSummaryEachCategoryByPeriod(int $userId, int $periodId)
+    {
+        return Transaction::where('transactions.user_id', $userId)
+            ->where('transactions.period_id', $periodId)
+            ->select(
+                'period_id',
+                'category_id',
+                DB::raw('sum(transactions.income) as total_income'),
+                DB::raw('sum(transactions.spending) as total_spending')
+            )
+            ->groupBy(
+                'period_id',
+                'category_id'
+            )
+            ->get()
+            ->map(function ($key) {
+                $key->total_income = (int) $key->total_income;
+                $key->total_spending = (int) $key->total_spending;
+
+                return $key;
+            });
     }
 
     public function getTotalIncomeSpendingEveryPeriod(int $userId)
