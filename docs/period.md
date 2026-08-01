@@ -46,20 +46,19 @@ http header
 Status code: 200 Ok
 ```json
 {
+    "success": true,
     "data": {
-        [
+        "period": [
             {
-                "id": "[id]",
+                "id": 1,
                 "period_date": 1234656,
                 "perid_name": "Desember 2025",
                 "is_close": false,
                 "created_at": "10:11, 1 Januari 2026",
                 "updated_at": "10:11, 1 Januari 2026",
-            }
-        ],
-        [
+            },
             {
-                "id": "[id]",
+                "id": 1,
                 "period_date": 1234656,
                 "perid_name": "Desember 2025",
                 "is_close": false,
@@ -67,7 +66,6 @@ Status code: 200 Ok
                 "updated_at": "10:11, 1 Januari 2026",
             }
         ]
-    },
-    "period_count": 12
+    }
 }
 ```

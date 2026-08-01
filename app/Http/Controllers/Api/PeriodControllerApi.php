@@ -13,8 +13,8 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 
 class PeriodControllerApi extends Controller
 {
-    protected $userService;
-    protected $periodService;
+    protected UserService $userService;
+    protected PeriodService $periodService;
 
     public function __construct(UserService $userService, PeriodService $periodService)
     {
@@ -66,27 +66,18 @@ class PeriodControllerApi extends Controller
 
     public function getAll(Request $request)
     {
-        try {
-            $user = $this->userService->findByToken($request->header('api-token'));
-            $period = $this->periodService->getAll($user->user_id);
+        $user = $this->userService->findByToken($request->header('api-token'));
+        $period = $this->periodService->getAll($user->id);
 
-            Log::info('get all periode success', [
-                'api-token' => $request->header('api-token')
-            ]);
+        Log::info('get all periode success', [
+            'api-token' => $request->header('api-token')
+        ]);
 
-            return response()->json([
-                'data' => PeriodResource::collection($period),
-                'period_count' => $period->count()
-            ], 200);
-        } catch (\Throwable $th) {
-            Log::error('get all periode failed', [
-                'api-token' => $request->header('api-token'),
-                'message' => $th->getMessage()
-            ]);
-
-            return response()->json([
-                'message' => 'ada kesalahan.'
-            ], 400);
-        }
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'period' => PeriodResource::collection($period)
+            ],
+        ], 200);
     }
 }
