@@ -4,6 +4,7 @@ namespace Tests\Feature\Http\Controllers\Api;
 
 use App\Models\ApiToken;
 use App\Models\Category;
+use App\Models\Period;
 use App\Models\Transaction;
 use App\Models\User;
 use Database\Seeders\CreateCategorySeeder;
@@ -280,6 +281,44 @@ class TransactionControllerApiTest extends TestCase
                 'summary' => [['date', 'total_income', 'total_spending']],
                 'current_page',
                 'total_page'
+            ]
+        ]);
+        $response->assertJsonPath('success', true);
+    }
+
+    public function test_get_by_period_but_return_null()
+    {
+        $response = $this->withHeader('api-token', $this->token->token)
+            ->get("/api/transaction/get-by-period/100");
+
+        $response->assertStatus(400);
+        $response->assertJsonStructure(['success', 'errors' => ['general']]);
+        $response->assertJsonPath('success', false);
+        $response->assertJsonPath('errors.general', ['Transaksi tidak ditemukan.']);
+    }
+
+    public function test_get_by_period_success()
+    {
+        $this->seed(CreateTransactionSeeder::class);
+        $this->seed(CreateTransactionSeeder::class);
+        $this->seed(CreateTransactionSeeder::class);
+
+        $period = Period::first();
+
+        $response = $this->withHeader('api-token', $this->token->token)
+            ->get("/api/transaction/get-by-period/$period->id");
+
+        $response->assertStatus(200);
+        $response->assertJsonStructure([
+            'success',
+            'data' => [
+                'transaction_list' => [
+                    [
+                        'period' => ['id', 'period_date', 'period_name', 'is_close', 'created_at', 'updated_at'],
+                        'category' => ['code', 'name', 'type', 'created_at', 'updated_at'],
+                        'transaction' => ['code', 'date', 'income', 'spending', 'description', 'created_at', 'updated_at']
+                    ]
+                ]
             ]
         ]);
         $response->assertJsonPath('success', true);

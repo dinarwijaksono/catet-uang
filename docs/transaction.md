@@ -329,61 +329,6 @@ Status code: 200 Ok
 
 
 
-
-### `GET /api/transaction/get-by-period/{period-id}`
-Mengambil semua transaksi berdasarkan period.
-
-**Contoh Request:**
-http header
-    "api-token": "[string-random]"
-
-**Contoh Respon:** 
-Status code: 200 Ok
-```json
-{
-    "data": [
-        {
-            "transaksi": {
-                "code": "[string-random]",
-                "date": "1 Desember 2025",
-                "income": 10000,
-                "spending": 0,
-                "description": "dikasih",
-                "created_at": "10:11, 01-01-2025",
-                "updated_at": "10:11, 01-01-2025",
-            },
-            "category": {
-                "code": "[string-random]",
-                "name": "dikasih",
-                "type": "income",
-                "created_at": "10:11, 01-01-2025",
-                "updated_at": "10:11, 01-01-2025",
-            }
-        },
-        {
-            "transaksi": {
-                "code": "[string-random]",
-                "date": "1 Desember 2025",
-                "income": 10000,
-                "spending": 0,
-                "description": "dikasih",
-                "created_at": "10:11, 01-01-2025",
-                "updated_at": "10:11, 01-01-2025",
-            },
-            "category": {
-                "code": "[string-random]",
-                "name": "dikasih",
-                "type": "income",
-                "created_at": "10:11, 01-01-2025",
-                "updated_at": "10:11, 01-01-2025",
-            }
-        },
-    ]
-}
-```    
-
-
-
 ### `GET /api/transaction/summary-each-date/{page}`
 Mengambil rincian transaksi tetapi di paging 30 transaksi
 
@@ -419,6 +364,55 @@ Status code: 200 Ok
     }    
 }
 ```
+
+
+
+
+### `GET /api/transaction/get-by-period/{period-id}`
+Mengambil semua transaksi berdasarkan period.
+
+**Contoh Request:**
+http header
+    "api-token": "[string-random]"
+
+**Contoh Respon:** 
+Status code: 200 Ok
+```json
+{
+    "summary": true,
+    "data": {
+        "transaction_list": {
+            [
+            "period": {
+                "id": 12,
+                "period_date": 123456,
+                "period_name": "Desember 2025",
+                "is_close": false,
+                "created_at": "10:11, 01-01-2025",
+                "updated_at": "10:11, 01-01-2025",
+            },
+            "transaksi": {
+                "code": "[string-random]",
+                "date": "1 Desember 2025",
+                "income": 10000,
+                "spending": 0,
+                "description": "dikasih",
+                "created_at": "10:11, 01-01-2025",
+                "updated_at": "10:11, 01-01-2025",
+            },
+            "category": {
+                "code": "[string-random]",
+                "name": "dikasih",
+                "type": "income",
+                "created_at": "10:11, 01-01-2025",
+                "updated_at": "10:11, 01-01-2025",
+            }
+            ]
+        }
+    }
+}
+```
+
 
 
 

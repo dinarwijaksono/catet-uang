@@ -41,10 +41,10 @@ Route::controller(TransactionControllerApi::class)
         Route::get('/summary-each-date/{page}', 'getSummaryIncomeSpending');
         Route::get('/get-all-paging', 'getAllPaging');
         Route::get('/get-all-paging/{page}', 'getAllPaging');
+        Route::get('/get-by-period/{periodId}', 'getByPeriod');
         Route::delete('/{code}', 'delete');
     });
 
-Route::get('/transaction/get-period', [TransactionControllerApi::class, 'getPeriods'])->middleware(HasTokenMiddleware::class);
 Route::put('/transaction/{code}', [TransactionControllerApi::class, 'updateTransaction'])->middleware(HasTokenMiddleware::class);
 
 // UploadFIle

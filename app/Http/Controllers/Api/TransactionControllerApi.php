@@ -221,42 +221,32 @@ class TransactionControllerApi extends Controller
 
     public function getByPeriod(Request $request, int $periodId)
     {
-        try {
-            $user = $this->userService->findByToken($request->header('api-token'));
+        $user = $this->userService->findByToken($request->header('api-token'));
 
-            $transaction = Transaction::where('period_id', $periodId)
-                ->where('user_id', $user->user_id)
-                ->orderBy('date')
-                ->get();
+        $transaction = Transaction::where('period_id', $periodId)
+            ->where('user_id', $user->id)
+            ->orderBy('date')
+            ->get();
 
-            if ($transaction->isEmpty()) {
-                Log::warning('get transaction by period failed, is wrong', [
-                    'user_id' => $user->user_id
-                ]);
-
-                return response()->json([
-                    'errors' => [
-                        'general' => 'Transaksi tidak ditemukan.'
-                    ]
-                ], 400);
-            }
-
-            return response()->json([
-                'data' => TransactionResource::collection($transaction)
-            ], 200);
-        } catch (\Throwable $th) {
-
-            Log::error('get transaction by period failed', [
-                'messge' => $th->getMessage(),
+        if ($transaction->isEmpty()) {
+            Log::warning('get transaction by period failed, is wrong', [
                 'user_id' => $user->user_id
             ]);
 
             return response()->json([
+                'success' => false,
                 'errors' => [
-                    'general' => 'terdapat kesalahan.'
+                    'general' => ['Transaksi tidak ditemukan.']
                 ]
             ], 400);
         }
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'transaction_list' => TransactionResource::collection($transaction)
+            ]
+        ], 200);
     }
 
     public function updateTransaction(CreateTransactionRequest $request): ?JsonResponse
