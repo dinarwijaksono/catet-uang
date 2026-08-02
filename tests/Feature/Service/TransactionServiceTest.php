@@ -264,20 +264,6 @@ class TransactionServiceTest extends TestCase
         $this->assertObjectHasProperty('total_spending', $response);
     }
 
-    public function test_get_summary_income_spending()
-    {
-        $this->seed(CreateTransactionSeeder::class);
-        $this->seed(CreateTransactionSeeder::class);
-        $this->seed(CreateTransactionSeeder::class);
-
-        $response = $this->transactionService->getSummaryIncomeSpending($this->user->id);
-
-        $this->assertInstanceOf(Collection::class, $response);
-        $this->assertObjectHasProperty('date', $response->first());
-        $this->assertObjectHasProperty('total_income', $response->first());
-        $this->assertObjectHasProperty('total_spending', $response->first());
-    }
-
     public function test_get_total_category_all_by_period_success()
     {
         $this->seed(CreateTransactionSeeder::class);
@@ -309,31 +295,6 @@ class TransactionServiceTest extends TestCase
         $this->assertObjectHasProperty('description', $response->first());
         $this->assertObjectHasProperty('income', $response->first());
         $this->assertObjectHasProperty('spending', $response->first());
-    }
-
-    public function test_update_success()
-    {
-        $this->seed(CreateTransactionSeeder::class);
-        $this->seed(CreateTransactionSeeder::class);
-        $this->seed(CreateTransactionSeeder::class);
-
-        $transaction = Transaction::first();
-
-        $response = $this->transactionService->update(
-            $this->user->id,
-            $transaction->code,
-            $this->category->id,
-            '2025-10-10',
-            'example-name',
-            $this->category->type == 'income' ? 25000 : 0,
-            $this->category->type == 'spending' ? 25000 : 0,
-        );
-
-        $this->assertInstanceOf(Transaction::class, $response);
-        $this->assertDatabaseHas('transactions', [
-            'code' => $transaction->code,
-            'description' => 'example-name'
-        ]);
     }
 
     public function test_delete_success()

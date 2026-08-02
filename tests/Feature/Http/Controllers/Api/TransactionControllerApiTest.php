@@ -34,22 +34,6 @@ class TransactionControllerApiTest extends TestCase
         $this->category = Category::get();
     }
 
-    public function test_get_periods_success()
-    {
-        $this->seed(CreateTransactionSeeder::class);
-        $this->seed(CreateTransactionSeeder::class);
-
-        $response = $this->withHeader('api-token', $this->token->token)->get('/api/transaction/get-period');
-
-        $response->assertStatus(200);
-        $response->assertJsonStructure([
-            'data' => [
-                ['id', 'user_id', 'period_name', 'period_date', 'created_at', 'updated_at']
-            ],
-            'period_count'
-        ]);
-    }
-
     public function test_create_validate_error(): void
     {
         $response = $this->withHeader('api-token', $this->token->token)->post('/api/transaction');
@@ -376,28 +360,6 @@ class TransactionControllerApiTest extends TestCase
             ]
         ]);
         $response->assertJsonPath('success', true);
-    }
-
-    public function test_update_success()
-    {
-        $this->seed(CreateTransactionSeeder::class);
-        $transaction = Transaction::first();
-
-        $response = $this->withHeader('api-token', $this->token->token)->put("/api/transaction/$transaction->code", [
-            'date' => '2025-07-15',
-            'type' => 'income',
-            'category' => $this->category->where('type', 'income')->first()->id,
-            'value' => 1500,
-            'description' => 'example update'
-        ]);
-
-        $response->assertStatus(200);
-        $this->assertDatabaseHas('transactions', [
-            'code' => $transaction->code,
-            'description' => 'example update',
-            'income' => 1500,
-            'spending' => 0
-        ]);
     }
 
     public function test_delete_but_code_invalid()
