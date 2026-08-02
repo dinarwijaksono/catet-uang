@@ -17,7 +17,7 @@ Status code: 200 Ok
         "period": {
             "id": "[id]",
             "period_date": 1234656,
-            "perid_name": "Desember 2025",
+            "period_name": "Desember 2025",
             "is_close": false,
             "created_at": "10:11, 1 Januari 2026",
             "updated_at": "10:11, 1 Januari 2026",

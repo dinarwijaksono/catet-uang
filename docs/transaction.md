@@ -247,7 +247,7 @@ Status code: 400
 
 
 
-### `GET /api/transaction/get-by-category/{categoryCode}`
+### `GET /api/transaction/get-by-category/{categoryCode}/page/{page}`
 Mengambil semua transaksi berdasarkan kategori tetapi di paging 50 transaksi.
 
 **Contoh Request:**
@@ -415,7 +415,7 @@ http header
 Status code: 200 Ok
 ```json
 {
-    "summary": true,
+    "success": true,
     "data": {
         "transaction_list": {
             [
@@ -427,7 +427,7 @@ Status code: 200 Ok
                 "created_at": "10:11, 01-01-2025",
                 "updated_at": "10:11, 01-01-2025",
             },
-            "transaksi": {
+            "transaction": {
                 "code": "[string-random]",
                 "date": "1 Desember 2025",
                 "income": 10000,
