@@ -248,21 +248,41 @@ class TransactionControllerApiTest extends TestCase
         $response->assertJsonPath('success', true);
     }
 
-    public function test_get_summary_income_spending()
+    public function test_get_summary_income_spending_but_return_null()
+    {
+        $response = $this->withHeader('api-token', $this->token->token)->get("/api/transaction/summary-each-date/2");
+
+        $response->assertStatus(200);
+        $response->assertJsonStructure([
+            'success',
+            'data' => [
+                'summary' => [],
+                'current_page',
+                'total_page'
+            ]
+        ]);
+        $response->assertJsonPath('success', true);
+        $response->assertJsonPath('data.total_page', 0);
+    }
+
+    public function test_get_summary_income_spending_success()
     {
         $this->seed(CreateTransactionSeeder::class);
         $this->seed(CreateTransactionSeeder::class);
         $this->seed(CreateTransactionSeeder::class);
 
-        $response = $this->withHeader('api-token', $this->token->token)->get("/api/transaction/get-summary-income-spending");
+        $response = $this->withHeader('api-token', $this->token->token)->get("/api/transaction/summary-each-date");
 
         $response->assertStatus(200);
         $response->assertJsonStructure([
+            'success',
             'data' => [
-                ['date', 'total_income', 'total_spending']
-            ],
-            'transaction_count'
+                'summary' => [['date', 'total_income', 'total_spending']],
+                'current_page',
+                'total_page'
+            ]
         ]);
+        $response->assertJsonPath('success', true);
     }
 
     public function test_update_success()

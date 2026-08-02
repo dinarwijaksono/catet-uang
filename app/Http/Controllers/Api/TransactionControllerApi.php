@@ -184,22 +184,20 @@ class TransactionControllerApi extends Controller
         }
     }
 
-    public function getSummaryIncomeSpending(Request $request): ?JsonResponse
+    public function getSummaryIncomeSpending(Request $request, int $page = 1): ?JsonResponse
     {
         $token = $request->header('api-token');
         $user = $this->userService->findByToken($token);
 
-        if (isset($request->page)) {
-            $transaction = $this->transactionService->getSummaryIncomeSpending($user->user_id, $request->page);
-        } else {
-            $transaction = $this->transactionService->getSummaryIncomeSpending($user->user_id);
-        }
+        $transaction = $this->transactionService->getSummaryIncomeSpending($user->id, $page);
 
         return response()->json([
-            'data' => TransactionSummaryIncomeSpendingResource::collection($transaction->data),
-            'current_page' => isset($request->page) ? $request->page : 1,
-            'total_page' => $transaction->total_page,
-            'total_transaction' => $transaction->count
+            'success' => true,
+            'data' => [
+                "summary" => TransactionSummaryIncomeSpendingResource::collection($transaction->data),
+                "current_page" => $page,
+                "total_page" => $transaction->total_page
+            ],
         ], 200);
     }
 

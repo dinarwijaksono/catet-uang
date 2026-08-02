@@ -384,7 +384,7 @@ Status code: 200 Ok
 
 
 
-### `GET /api/transaction/get-summary-income-spending/{page}`
+### `GET /api/transaction/summary-each-date/{page}`
 Mengambil rincian transaksi tetapi di paging 30 transaksi
 
 **Contoh Request:**
@@ -395,32 +395,29 @@ http header
 Status code: 200 Ok
 ```json
 {
+    "success": true,
     "data": {
-        [
-            {
+        "summary": {
+            [
                 "date": "2026-01-27",
                 "total_income": 1000,
                 "total_spending": 5000
-            }
-        ],
-        [
-            {
-                "date": "2026-01-27",
+            ],
+            [
+                "date": "2026-01-26",
                 "total_income": 1000,
                 "total_spending": 5000
-            }
-        ]
-    },
-    "current_page": 1,
-    "total_pages": 2
+            ],
+            [
+                "date": "2026-01-25",
+                "total_income": 1000,
+                "total_spending": 5000
+            ]
+        },
+        "current_page": 1,
+        "total_page": 10
+    }    
 }
-```
-
-Status code: 401 Unauthorized
-```json
-{
-    "Message": "Token tidak valid."
-} 
 ```
 
 
