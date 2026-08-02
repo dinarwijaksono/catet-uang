@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Period;
 use App\Models\Transaction;
 use App\Models\User;
+use Carbon\Carbon;
 use Database\Seeders\CreateCategorySeeder;
 use Database\Seeders\CreateTransactionSeeder;
 use Database\Seeders\CreateUserWithTokenSeeder;
@@ -169,31 +170,43 @@ class TransactionControllerApiTest extends TestCase
         $response->assertJsonPath('success', true);
     }
 
+    public function test_get_by_date_but_date_invalid()
+    {
+        $response = $this->withHeader('api-token', $this->token->token)
+            ->get("/api/transaction/get-by-date/asdfas");
+
+        $response->assertStatus(400);
+        $response->assertJsonStructure(['success', 'errors' => ['general']]);
+        $response->assertJsonPath('success', false);
+        $response->assertJsonPath('errors.general', ['Permintaan tidak valid.']);
+    }
+
     public function test_get_by_date_success()
     {
         $this->seed(CreateTransactionSeeder::class);
         $this->seed(CreateTransactionSeeder::class);
 
-        $response = $this->withHeader('api-token', $this->token->token)->get("/api/transaction/get-by-date/2024-01-01");
+        $transaction = Transaction::first();
+        $date = Carbon::parse($transaction->date)->format('Y-m-d');
+
+        $response = $this->withHeader('api-token', $this->token->token)
+            ->get("/api/transaction/get-by-date/$date");
 
         $response->assertStatus(200);
 
         $response->assertJsonStructure([
+            'success',
             'data' => [
-                [
-                    'category_name',
-                    'period_date',
-                    'period_name',
-                    'code',
-                    'date',
-                    'description',
-                    'income',
-                    'spending'
+                'transaction_list' => [
+                    [
+                        'period' => ['id', 'period_date', 'period_name', 'is_close', 'created_at', 'updated_at'],
+                        'category' => ['code', 'name', 'type', 'created_at', 'updated_at'],
+                        'transaction' => ['code', 'date', 'income', 'spending', 'description', 'created_at', 'updated_at']
+                    ]
                 ]
-            ],
-            'transaction_count'
+            ]
         ]);
-        $response->assertJsonPath('transaction_count', 2);
+        $response->assertJsonPath('success', true);
     }
 
     public function test_get_by_category_but_category_not_exist()

@@ -156,30 +156,34 @@ class TransactionControllerApi extends Controller
         ], 200);
     }
 
-    public function getByDate(Request $request): ?JsonResponse
+    public function getByDate(Request $request, string $date): ?JsonResponse
     {
-        $token = $request->header('api-token');
-        $user = $this->userService->findByToken($token);
-
         try {
-            $date = Carbon::createFromFormat('Y-m-d', $request->date)->setTime(0, 0, 0, 0);
+            $user = $this->userService->findByToken($request->header('api-token'));
 
-            $transaction = $this->transactionService->getByDate($user->user_id, $date);
+            $dateCarbon = Carbon::createFromFormat('Y-m-d', $date)->setTime(0, 0, 0, 0);
+
+            $transaction = $this->transactionService->getByDate($user->id, $dateCarbon);
 
             return response()->json([
-                'data' => TransactionResource::collection($transaction),
-                'transaction_count' => $transaction->count()
+                'success' => true,
+                'data' => [
+                    'transaction_list' => TransactionResource::collection($transaction)
+                ]
             ], 200);
         } catch (\Throwable $th) {
+            $user = $this->userService->findByToken($request->header('api-token'));
 
-            Log::error('get by date error', [
-                'user_id' => $user->user_id,
-                'date' => $request->date,
-                'message' => $th->getMessage()
+            Log::error('Get by date failed, format date is wrong.', [
+                'user_id' => $user->id,
+                'date' => $date
             ]);
 
             return response()->json([
-                'message' => 'Permintaan tidak valid.'
+                'success' => false,
+                'errors' => [
+                    'general' => ['Permintaan tidak valid.']
+                ]
             ], 400);
         }
     }

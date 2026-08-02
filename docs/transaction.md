@@ -196,65 +196,37 @@ http header
 Status code: 200 Ok
 ```json
 {
+    "success": true,
     "data": {
-        [
+        "transaction_list": {
             {
-            "period": {
-                "id": 12,
-                "period_date": 123456,
-                "period_name": "Desember 2025",
-                "is_close": false,
-                "created_at": "10:11, 01-01-2025",
-                "updated_at": "10:11, 01-01-2025",
-            },
-            "category": {
-                "code": "[string-random]",
-                "name": "dikasih",
-                "type": "income",
-                "created_at": "10:11, 01-01-2025",
-                "updated_at": "10:11, 01-01-2025",
-            },
-            "transaction": {
-                "code": "[string-random]",
-                "date": "1 Desember 2025",
-                "income": 10000,
-                "spending": 0,
-                "description": "dikasih",
-                "created_at": "10:11, 01-01-2025",
-                "updated_at": "10:11, 01-01-2025",
+                "period": {
+                    "id": 12,
+                    "period_date": 123456,
+                    "period_name": "Desember 2025",
+                    "is_close": false,
+                    "created_at": "10:11, 01-01-2025",
+                    "updated_at": "10:11, 01-01-2025",
+                },
+                "category": {
+                    "code": "[string-random]",
+                    "name": "dikasih",
+                    "type": "income",
+                    "created_at": "10:11, 01-01-2025",
+                    "updated_at": "10:11, 01-01-2025",
+                },
+                "transaction": {
+                    "code": "[string-random]",
+                    "date": "1 Desember 2025",
+                    "income": 10000,
+                    "spending": 0,
+                    "description": "dikasih",
+                    "created_at": "10:11, 01-01-2025",
+                    "updated_at": "10:11, 01-01-2025",
+                }
             }
-            }
-        ],
-        [
-            {
-            "period": {
-                "id": 12,
-                "period_date": 123456,
-                "period_name": "Desember 2025",
-                "is_close": false,
-                "created_at": "10:11, 01-01-2025",
-                "updated_at": "10:11, 01-01-2025",
-            },
-            "category": {
-                "code": "[string-random]",
-                "name": "dikasih",
-                "type": "income",
-                "created_at": "10:11, 01-01-2025",
-                "updated_at": "10:11, 01-01-2025",
-            },
-            "transaction": {
-                "code": "[string-random]",
-                "date": "1 Desember 2025",
-                "income": 10000,
-                "spending": 0,
-                "description": "dikasih",
-                "created_at": "10:11, 01-01-2025",
-                "updated_at": "10:11, 01-01-2025",
-            }
-            }
-        ]
-    },
-    "transaction_count": 2
+        }
+    }    
 }
 ```
 
@@ -262,16 +234,15 @@ Status code: 400
 - Jika user mengirim bukan tanggal / format tanggal tidak valid.
 ```json
 {
-    "Message": "Permintaan tidak valid."
+    "success": false,
+    "errors": {
+        "general": ["Permintaan tidak valid."]
+    }
 } 
 ```
 
-Status code: 401 Unauthorized
-```json
-{
-    "Message": "Token tidak valid."
-} 
-```
+
+
 
 
 
