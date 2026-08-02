@@ -39,6 +39,8 @@ Route::controller(TransactionControllerApi::class)
         Route::get('/get-by-date/{date}', 'getByDate');
         Route::get('/summary-each-date', 'getSummaryIncomeSpending');
         Route::get('/summary-each-date/{page}', 'getSummaryIncomeSpending');
+        Route::get('/get-by-category/{categoryCode}/page', 'getByCategory');
+        Route::get('/get-by-category/{categoryCode}/page/{page}', 'getByCategory');
         Route::get('/get-all-paging', 'getAllPaging');
         Route::get('/get-all-paging/{page}', 'getAllPaging');
         Route::get('/get-by-period/{periodId}', 'getByPeriod');

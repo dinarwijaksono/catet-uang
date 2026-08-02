@@ -184,6 +184,44 @@ class TransactionControllerApi extends Controller
         }
     }
 
+
+    public function getByCategory(Request $request, string $categoryCode, int $page = 1)
+    {
+        $user = $this->userService->findByToken($request->header('api-token'));
+
+        $category =  $this->categoryService->findByCode($user->id, $categoryCode);
+
+        if (is_null($category)) {
+            return response()->json([
+                'success' => false,
+                'errors' => [
+                    'general' => ['Transaksi tidak ditemukan.']
+                ]
+            ], 400);
+        }
+
+        $skip = $page == 1 ? 0 : ($page - 1) * 50;
+
+        $transaction = Transaction::where('category_id', $category->id)
+            ->skip($skip)
+            ->limit(50)
+            ->orderByDesc('date')
+            ->get();
+
+        $totalTransaction = Transaction::where('category_id', $category->id)
+            ->count();
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'transaction_list' => TransactionResource::collection($transaction),
+                'current_page' => $page,
+                'total_page' => ceil($totalTransaction / 50)
+            ]
+        ], 200);
+    }
+
+
     public function getSummaryIncomeSpending(Request $request, int $page = 1): ?JsonResponse
     {
         $token = $request->header('api-token');

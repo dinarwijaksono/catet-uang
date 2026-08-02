@@ -276,6 +276,71 @@ Status code: 401 Unauthorized
 
 
 
+### `GET /api/transaction/get-by-category/{categoryCode}`
+Mengambil semua transaksi berdasarkan kategori tetapi di paging 50 transaksi.
+
+**Contoh Request:**
+http header
+    "api-token": "[string-random]"
+
+
+**Contoh Respon:** 
+Status code: 200 Ok
+```json
+{
+    "success": true,
+    "data": {
+        "transaction_list": {
+            {
+                "period": {
+                    "id": 12,
+                    "period_date": 123456,
+                    "period_name": "Desember 2025",
+                    "is_close": false,
+                    "created_at": "10:11, 01-01-2025",
+                    "updated_at": "10:11, 01-01-2025",
+                },
+                "category": {
+                    "code": "[string-random]",
+                    "name": "dikasih",
+                    "type": "income",
+                    "created_at": "10:11, 01-01-2025",
+                    "updated_at": "10:11, 01-01-2025",
+                },
+                "transaction": {
+                    "code": "[string-random]",
+                    "date": "1 Desember 2025",
+                    "income": 10000,
+                    "spending": 0,
+                    "description": "dikasih",
+                    "created_at": "10:11, 01-01-2025",
+                    "updated_at": "10:11, 01-01-2025",
+                }
+            }
+        },
+        "current_page": 1,
+        "total_page": 10
+    }
+
+}
+```
+
+Status code: 400
+- Jika user mengirim kategori yang tidak valid
+```json
+{
+    "success": false,
+    "errors": {
+        "general": ["Transaksi tidak ditemukan."]
+    }
+} 
+```
+
+
+
+
+
+
 
 ### `GET /api/transaction/get-all-paging/{page}`
 Mengambil semua transaksi tetapi di paging 50 transaksi.
