@@ -19,6 +19,8 @@ class UploadFileControllerApi extends Controller
     protected FileUploadService $fileUploadService;
     protected TransactionService $transactionService;
 
+    protected $storage;
+
     public function __construct(
         UserService $userService,
         FileUploadService $fileUploadService,
@@ -27,6 +29,8 @@ class UploadFileControllerApi extends Controller
         $this->userService = $userService;
         $this->fileUploadService = $fileUploadService;
         $this->transactionService = $transactionService;
+
+        $this->storage = Storage::disk('public');
     }
 
     public function uploadCsv(Request $request): ?JsonResponse
@@ -47,7 +51,7 @@ class UploadFileControllerApi extends Controller
 
         $file = $this->fileUploadService->create($user->id, $request->file->getClientOriginalName());
 
-        $request->file->storeAs('file_for_import', $file->file_name, 'public-custom');
+        $request->file->storeAs('file_for_import', $file->file_name, 'public');
 
         return response()->json([
             "success" => true,
@@ -83,10 +87,9 @@ class UploadFileControllerApi extends Controller
             ], 400);
         }
 
-        $storage = Storage::disk('public-custom');
         $path = 'file_for_import/' . $fileUpload->file_name;
 
-        if (!$storage->exists($path)) {
+        if (!$this->storage->exists($path)) {
             return response()->json([
                 'success' => false,
                 'errors' => ["general" => ["File rusak."]]
@@ -100,7 +103,7 @@ class UploadFileControllerApi extends Controller
             ], 400);
         }
 
-        $transaction = $this->fileUploadService->parseCsvToArray($storage->get($path));
+        $transaction = $this->fileUploadService->parseCsvToArray($this->storage->get($path));
 
         $error = '';
         if (!empty($transaction['errors'])) {
