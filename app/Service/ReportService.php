@@ -61,6 +61,7 @@ class ReportService
             ->groupBy(
                 'period',
                 'periods.period_date',
+                'periods.period_name',
                 'periods.user_id',
             )
             ->orderByDesc('periods.period_date')
