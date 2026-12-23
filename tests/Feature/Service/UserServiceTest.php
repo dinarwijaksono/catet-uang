@@ -7,16 +7,13 @@ use App\Models\User;
 use App\Service\UserService;
 use Database\Seeders\CreateUserSeeder;
 use Database\Seeders\CreateUserWithTokenSeeder;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
-use stdClass;
 use Tests\TestCase;
 
 class UserServiceTest extends TestCase
 {
     protected $userService;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -35,7 +32,7 @@ class UserServiceTest extends TestCase
         $this->assertEquals($response->name, $name);
         $this->assertDatabaseHas('users', [
             'name' => $name,
-            'email' => $email
+            'email' => $email,
         ]);
 
         $this->assertEquals(auth()->user()->name, $name);
@@ -47,7 +44,7 @@ class UserServiceTest extends TestCase
         $this->seed(CreateUserSeeder::class);
         $user = User::first();
 
-        $response = $this->userService->register('coba', $user->email, "rahasia1234");
+        $response = $this->userService->register('coba', $user->email, 'rahasia1234');
 
         $this->assertNull($response);
         $this->assertDatabaseCount('users', 1);
@@ -99,7 +96,6 @@ class UserServiceTest extends TestCase
         $this->assertNull($user);
     }
 
-
     public function test_find_by_email_but_return_null()
     {
         $response = $this->userService->findByEmail('emailIsEmpty@gmail.com');
@@ -123,13 +119,13 @@ class UserServiceTest extends TestCase
         $user = ApiToken::first();
 
         $this->assertDatabaseHas('api_tokens', [
-            'token' => $user->token
+            'token' => $user->token,
         ]);
 
         $this->userService->logout($user->token);
 
         $this->assertDatabaseMissing('api_tokens', [
-            'token' => $user->token
+            'token' => $user->token,
         ]);
     }
 }

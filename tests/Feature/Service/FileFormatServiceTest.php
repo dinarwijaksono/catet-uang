@@ -3,16 +3,14 @@
 namespace Tests\Feature\Service;
 
 use App\Service\FileFormatService;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class FileFormatServiceTest extends TestCase
 {
-    protected $fileFormatService;
+    protected FileFormatService $fileFormatService;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -23,6 +21,7 @@ class FileFormatServiceTest extends TestCase
     {
         $this->fileFormatService->createFileImport();
 
-        $this->assertTrue(Storage::disk('public-custom')->exists('format_import/file_format_for_import.csv'));
+        $this->assertTrue(Storage::disk('public')
+            ->exists('format_import/file_format_for_import.csv'));
     }
 }

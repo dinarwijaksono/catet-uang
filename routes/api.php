@@ -84,4 +84,5 @@ Route::controller(ReportControllerApi::class)
         Route::get('/total-income-spending', 'getTotalIncomeSpending');
         Route::get('/summary-each-category-by-period/{periodId}', 'getSummaryEachCatgoryByPeriod');
         Route::get('/total-income-spending-every-period', 'getTotalIncomeSpendingEveryPeriod');
+        Route::get('/get-csv-total-income-spending-every-period', 'getCsvTotalIncomeSpendingEveryPeriod');
     });

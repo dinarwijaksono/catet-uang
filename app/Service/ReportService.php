@@ -53,6 +53,7 @@ class ReportService
             ->where('periods.user_id', $userId)
             ->select(
                 'periods.period_date',
+                'periods.period_name',
                 'periods.id as period',
                 DB::raw('sum(transactions.income) as total_income'),
                 DB::raw('sum(transactions.spending) as total_spending')

@@ -68,6 +68,30 @@ Status code: 200 success
 
 
 
+### `POST /api/report/get-csv-total-income-spending-every-period`
+Mendownload file csv berisi rincian total pemasukan dan pengeluaran setiap periode
+
+**Contoh Request:**
+http header
+    "api-token": "[string-random]"
+
+**Contoh Respon:** 
+Status code: 200 Ok
+```
+[
+    "Content-Type": "text/csv"
+]
+```
+
+Status code: 401 Unauthorized
+```json
+{
+    "success": false,
+    "message": "Token tidak valid."
+} 
+```
+
+
 
 ### `GET /api/report/summary-each-category-by-period/{periodId}`
 Mengembil ringkasan setiap kategori berdasarkan period
